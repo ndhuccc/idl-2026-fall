@@ -41,6 +41,8 @@
 
 ## 決策與異動紀錄
 
+- 2026-12-02 11:29（Asia/Taipei）— 依「jbd-maker 中央工廠＋配送」流程，將 8 份成品配送到本課程：slides/lec08-kp01-sequence-and-rnn-sharing-en.jbd.json、slides/lec08-kp02-bptt-state-gradient-en.jbd.json、slides/lec08-kp03-bptt-weight-update-en.jbd.json、slides/lec08-kp04-vanishing-exploding-gradients-en.jbd.json、slides/lec08-kp05-early-remedies-leaky-esn-en.jbd.json、slides/lec08-kp06-lstm-gates-and-cec-en.jbd.json、slides/lec08-kp07-lstm-variants-gru-mgu-en.jbd.json、slides/lec08-kp08-bidirectional-and-elmo-en.jbd.json。來源任務 `english-infographics`（確認：使用者於 2026-12-02 在本對話明確要求把第 8 週英文版簡報上架至課程網站供學生下載。）；本機複製完成，尚未提交／推送時請以 `deliver_to_course.py verify` 查實際狀態。
+
 - 2026-12-02 08:55（Asia/Taipei）— 自主學習單元沿用圖型識別課程的標記與配色。進度表中講義或簡報連結後的 `{ .self-study }` 標記會讓講義主標題及投影片下載表教材名稱以藍紫色顯示。
 
 - 2026-12-02 08:42（Asia/Taipei）— 依「jbd-maker 中央工廠＋配送」流程，將 8 份成品配送到本課程：slides/lec08-kp01-sequence-and-rnn-sharing.jbd.json、slides/lec08-kp02-bptt-state-gradient.jbd.json、slides/lec08-kp03-bptt-weight-update.jbd.json、slides/lec08-kp04-vanishing-exploding-gradients.jbd.json、slides/lec08-kp05-early-remedies-leaky-esn.jbd.json、slides/lec08-kp06-lstm-gates-and-cec.jbd.json、slides/lec08-kp07-lstm-variants-gru-mgu.jbd.json、slides/lec08-kp08-bidirectional-and-elmo.jbd.json。來源任務 `course-site-publication`（確認：使用者 2026-12-02 在本對話明確要求更新 ndhuccc/idl-2026-fall 的新版 JBD 簡報、上架 MP4，並標示 KP05 為自主學習單元。）；配套 MP4 使用版次網址，課程進度表及 KP05 講義標示「自主學習單元」。
