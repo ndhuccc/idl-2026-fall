@@ -41,6 +41,8 @@
 
 ## 決策與異動紀錄
 
+- 2026-12-03 07:05（Asia/Taipei）— 依「jbd-maker 中央工廠＋配送」流程，將 5 份成品配送到本課程：slides/lec10-kp02-seq2seq-context-bottleneck.jbd.json、slides/lec10-kp03-seq2seq-with-attention.jbd.json、slides/lec10-kp04-query-key-value.jbd.json、slides/lec10-kp05-self-attention.jbd.json、slides/lec10-kp06-attention-vision-speech.jbd.json。來源任務 `idl115-w10-publish`（確認：使用者於 2026-12-03 對話指示「完成後請用以上所有修改後的簡報逐一替換課程網站上面現有的簡報。」）；本機複製完成，尚未提交／推送時請以 `deliver_to_course.py verify` 查實際狀態。
+
 - 2026-12-02 — 左側講義選單的第 7 週自主學習單元依週次進度表標記顯示藍紫色，目前開啟的講義也使用相同樣式。
 
 - 2026-12-02 — 老師指定第 7 週 KP01–KP07 全部改為自主學習。週次進度表加上雙語說明，七份講義開頭加註，講義主標題與投影片下載頁沿用藍紫色標示。
