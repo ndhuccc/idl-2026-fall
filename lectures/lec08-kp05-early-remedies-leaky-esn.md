@@ -2,6 +2,9 @@
 
 > 程度：大學生（undergrad）／Level: Undergraduate (undergrad)
 
+> **自主學習單元 / Self-study unit**
+> 請自行閱讀本講義及觀看[配音影片（MP4）](https://videos.ndhuccc.workers.dev/videos/idl-lec08-kp05-early-remedies-leaky-esn-20261202-v2.mp4)。
+
 本講義是第8週「循環神經網路：RNN、LSTM 與 GRU」的第五個知識點（KP05）。KP04 找到梯度消失的病因：倒傳時，同一個係數被連乘很多次。這一節問：在 LSTM 出現之前，研究者怎麼改網路的結構，讓梯度不要一路縮到 $0$？
 
 This is the fifth knowledge point (KP05) of Week 8, "Recurrent neural networks: RNN, LSTM and GRU". KP04 found the cause of the vanishing gradient: on the way back, the same factor is multiplied many times. This note asks: before LSTM existed, how did researchers change the structure of the network so that the gradient does not shrink all the way to $0$?
