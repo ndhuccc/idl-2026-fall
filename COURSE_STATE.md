@@ -41,6 +41,8 @@
 
 ## 決策與異動紀錄
 
+- 2026-12-02 08:55（Asia/Taipei）— 自主學習單元沿用圖型識別課程的標記與配色。進度表中講義或簡報連結後的 `{ .self-study }` 標記會讓講義主標題及投影片下載表教材名稱以藍紫色顯示。
+
 - 2026-12-02 08:42（Asia/Taipei）— 依「jbd-maker 中央工廠＋配送」流程，將 8 份成品配送到本課程：slides/lec08-kp01-sequence-and-rnn-sharing.jbd.json、slides/lec08-kp02-bptt-state-gradient.jbd.json、slides/lec08-kp03-bptt-weight-update.jbd.json、slides/lec08-kp04-vanishing-exploding-gradients.jbd.json、slides/lec08-kp05-early-remedies-leaky-esn.jbd.json、slides/lec08-kp06-lstm-gates-and-cec.jbd.json、slides/lec08-kp07-lstm-variants-gru-mgu.jbd.json、slides/lec08-kp08-bidirectional-and-elmo.jbd.json。來源任務 `course-site-publication`（確認：使用者 2026-12-02 在本對話明確要求更新 ndhuccc/idl-2026-fall 的新版 JBD 簡報、上架 MP4，並標示 KP05 為自主學習單元。）；配套 MP4 使用版次網址，課程進度表及 KP05 講義標示「自主學習單元」。
 
 - 2026-11-30（Asia/Taipei）— 依老師要求，投影片下載頁更新為 JianBauDau Player 1.0.9（`ndhuccc/IDL115` 的 `player-v1.0.9`），同時提供免安裝版與安裝版；同步 `scripts/build_docs.py`、`slides/FORMATS.md` 與異動紀錄。公開下載已實際下載並核對 SHA-256；本機網站建置及產出的下載連結檢查通過。執行檔來源與測試紀錄見 Release 的 `build-report.json`。

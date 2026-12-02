@@ -155,7 +155,9 @@ def copy_content(stage: Path) -> int:
             if js.parent != slides_stage:
                 js.unlink()
                 count -= 1
-    count += len(generated) + write_slides_index(stage, generated)
+    study = self_study_stems()
+    mark_self_study_headings(stage, study)
+    count += len(generated) + write_slides_index(stage, generated, study=study)
     return count
 
 
@@ -218,6 +220,27 @@ def schedule_kp_labels() -> dict[str, str]:
     for m in deck.finditer(text):
         out.setdefault(m.group(2), m.group(1))
     return out
+
+
+def self_study_stems() -> set[str]:
+    """讀取進度表中以 { .self-study } 標記的講義或簡報連結。"""
+    path = ROOT / "schedule.md"
+    if not path.exists():
+        return set()
+    links = re.findall(
+        r"\]\((?:lectures/(?:en/)?|slides/)(lec[\w.-]+?)(?:\.md|\.jbd\.json)\)\{ \.self-study \}",
+        path.read_text(encoding="utf-8"),
+    )
+    return {stem.removesuffix("-en").removesuffix("-with-comics") for stem in links}
+
+
+def mark_self_study_headings(stage: Path, study: set[str]) -> None:
+    """只在網站用的講義副本為主標題加上自主學習樣式。"""
+    for note in (stage / "lectures").rglob("*.md"):
+        if note.stem.removesuffix("-en") in study:
+            text = note.read_text(encoding="utf-8")
+            marked = re.sub(r"^(# [^\n]+)$", r"\1 { .self-study }", text, count=1, flags=re.MULTILINE)
+            note.write_text(marked, encoding="utf-8")
 
 
 def schedule_weeks() -> dict[str, int]:
@@ -300,7 +323,10 @@ def generate_html_slides(stage: Path) -> set[str]:
     return {p.name for p in out.glob("*.html")} & wanted
 
 
-def write_slides_index(stage: Path, generated: frozenset[str] | set[str] = frozenset()) -> int:
+def write_slides_index(
+    stage: Path, generated: frozenset[str] | set[str] = frozenset(),
+    *, study: frozenset[str] | set[str] = frozenset(),
+) -> int:
     """產生網站的投影片下載頁(取代 slides/README.md),依週次列出各格式的檔案。
 
     檔名規則:``lecNN.<格式>``(該週正課)或 ``lecNN-<slug>.<格式>``(該週的補充/自主學習教材)。
@@ -342,6 +368,8 @@ def write_slides_index(stage: Path, generated: frozenset[str] | set[str] = froze
              "同一週可以有多份教材:沒有後綴的是該週正課,"
              "有後綴的(例如 `lec02-parameter-estimation`)是補充或自主學習教材。", "",
              "有教學影片的教材,可在「影片 Video」欄點「觀看」,用瀏覽器直接播放(新分頁開啟)。", ""]
+    if study:
+        lines += ['<span class="self-study">藍紫色標題</span>表示自主學習單元。', ""]
     if has_json:  # 有 JBD 檔可下載時,一併提供播放器
         lines += ["## JianBauDau 播放器", "",
                   f"- [下載 JianBauDau 播放器 1.0.9(Windows 免安裝版,.exe)]({PLAYER_URL})",
@@ -382,6 +410,8 @@ def write_slides_index(stage: Path, generated: frozenset[str] | set[str] = froze
                     en_title = english_title(base) or deck_english_title(base)
                     if en_title:
                         label += "<br>" + en_title
+                    if base in study:
+                        label += " { .self-study }"
                     lines.append(f"    | {label} | — | {cell(weeks[wk][stem])} | {video_cell(base, videos)} |")
                     continue
                 label = slide_label(stem, kp_labels)[0] or ("本週正課" if re.fullmatch(r"lec\d{2}", stem) else stem)
@@ -389,6 +419,8 @@ def write_slides_index(stage: Path, generated: frozenset[str] | set[str] = froze
                 en_title = english_title(core_stem) or deck_english_title(core_stem)
                 if en_title:
                     label += "<br>" + en_title + ("(Comics)" if stem.endswith("-with-comics") else "")
+                if core_stem in study:
+                    label += " { .self-study }"
                 en_items = weeks[wk].get(en_of.get(stem, "\0"), [])
                 lines.append(f"    | {label} | {cell(weeks[wk][stem])} | {cell(en_items)} | {video_cell(core_stem, videos)} |")
             lines.append("")
@@ -469,6 +501,12 @@ def main() -> int:
         sync_nav.main()
     except Exception as exc:  # 導覽順序失敗不應擋住建置
         print(f"[警告] 無法更新 mkdocs.yml 的 nav:{exc}")
+
+    css = STAGE / "stylesheets"
+    css.mkdir(exist_ok=True)
+    (css / "self-study.css").write_text(
+        ".md-typeset .self-study { color: #7c3aed; font-weight: 600; }\n", encoding="utf-8"
+    )
 
     js = STAGE / "javascripts"
     js.mkdir(exist_ok=True)
