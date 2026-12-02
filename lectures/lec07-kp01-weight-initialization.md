@@ -4,6 +4,8 @@
 >
 > Level: Undergraduate (undergrad)
 
+> **自主學習單元 / Self-study unit**
+
 本講義是第7週「卷積神經網路（二）：經典架構」的第一個知識點（KP01）。第6週把卷積層的零件講完了：卷積、偵測器、池化。這一節回到一個更基本的問題：卷積核裡的數字，在訓練開始前要設成多少？設得不好，網路連訓練都起不了步，後面的經典架構（AlexNet、VGG、ResNet）也就談不上。
 
 This is the first knowledge point (KP01) of Week 7, "Convolutional neural networks (2): classic architectures". Week 6 covered the parts of a convolutional layer: convolution, detector and pooling. This note goes back to a more basic question: what should the numbers inside a kernel be before training starts? If they are set badly the network cannot even start to train, and the classic architectures (AlexNet, VGG, ResNet) are out of the question.

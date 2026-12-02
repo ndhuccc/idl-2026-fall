@@ -4,6 +4,8 @@
 >
 > Level: Undergraduate (undergrad)
 
+> **自主學習單元 / Self-study unit**
+
 本講義是第7週「卷積神經網路（二）：經典架構」的第四個知識點（KP04）。VGG 靠「更深」往前走，參數與計算量也一起暴增。這一節問：不單靠加深，能不能讓每一層更聰明地使用小核與大核？Inception 的答案是：同一層裡讓不同大小的核並排工作，再把結果接起來；並且在貴的大核前面，先用 $1\times1$ 卷積把通道壓小。
 
 This is the fourth knowledge point (KP04) of Week 7, "Convolutional neural networks (2): classic architectures". VGG moved forward by "going deeper" and the parameters and computation blew up together. This note asks: instead of relying on depth alone, can each layer use small and large kernels more cleverly? Inception's answer is to let kernels of different sizes work side by side in one layer and join the results; and in front of the expensive large kernels, to first shrink the channels with a $1\times1$ convolution.

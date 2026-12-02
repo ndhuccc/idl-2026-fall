@@ -4,6 +4,8 @@
 >
 > Level: Undergraduate (undergrad)
 
+> **自主學習單元 / Self-study unit**
+
 本講義是第7週「卷積神經網路（二）：經典架構」的第六個知識點（KP06）。從 AlexNet 到 VGG，網路愈來愈深，成績也愈來愈好。可是經驗上，超過大約 $20$ 層以後，再加深反而會讓訓練準確率先飽和、再變差。這一節看 ResNet 怎麼解決這個「退化問題」：讓每一組層不學整個目標，只學目標與輸入的差。
 
 This is the sixth knowledge point (KP06) of Week 7, "Convolutional neural networks (2): classic architectures". From AlexNet to VGG the networks got deeper and the results better. But empirically, beyond about $20$ layers, adding more depth makes the training accuracy saturate and then get worse. This note looks at how ResNet solves this "degradation problem": let each group of layers learn not the whole target but only the difference between the target and the input.

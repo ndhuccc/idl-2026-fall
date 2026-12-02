@@ -4,6 +4,8 @@
 >
 > Level: Undergraduate (undergrad)
 
+> **自主學習單元 / Self-study unit**
+
 本講義是第7週「卷積神經網路（二）：經典架構」的第五個知識點（KP05）。前面的 AlexNet、VGG、Inception 都是「整張圖進去，一個類別出來」。如果任務是「每個畫素屬於哪一類」，就需要逐畫素的預測；輸出的空間尺寸取決於補邊方式，不一定與輸入相同。U-Net 為這件事而設計，最初用在生醫影像的分割。
 
 This is the fifth knowledge point (KP05) of Week 7, "Convolutional neural networks (2): classic architectures". AlexNet, VGG and Inception all take "the whole image in and one class out". If the task is "which class does each pixel belong to", pixel-wise predictions are needed; the output spatial size depends on padding and need not equal the input size. U-Net was designed for this, first for the segmentation of biomedical images.

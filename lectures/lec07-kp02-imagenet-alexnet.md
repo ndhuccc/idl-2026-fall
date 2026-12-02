@@ -4,6 +4,8 @@
 >
 > Level: Undergraduate (undergrad)
 
+> **自主學習單元 / Self-study unit**
+
 本講義是第7週「卷積神經網路（二）：經典架構」的第二個知識點（KP02）。KP01 把訓練的起點設好了。這一節問：怎麼知道一個架構比另一個好？答案是大家在同一個競賽、同一批資料上比。後面的 VGG、Inception、ResNet 都在這個競賽上一代接一代；而第一個用深層 CNN 大勝的，就是 AlexNet。
 
 This is the second knowledge point (KP02) of Week 7, "Convolutional neural networks (2): classic architectures". KP01 set the starting point of training. This note asks: how do we know that one architecture is better than another? The answer is that everyone competes on the same contest and the same data. VGG, Inception and ResNet all competed there one generation after another; and the first deep CNN to win by a large margin was AlexNet.

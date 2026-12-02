@@ -4,6 +4,8 @@
 >
 > Level: Undergraduate (undergrad)
 
+> **自主學習單元 / Self-study unit**
+
 本講義是第7週「卷積神經網路（二）：經典架構」的第三個知識點（KP03）。AlexNet 只有八層，還用了 $11\times11$ 的大核。這一節問：如果把網路明顯加深，同時把核縮到最小，會發生什麼？VGG 的答案是：幾乎全用 $3\times3$ 的小核，一層一層堆上去。
 
 This is the third knowledge point (KP03) of Week 7, "Convolutional neural networks (2): classic architectures". AlexNet has only eight layers and uses a large $11\times11$ kernel. This note asks: what happens if we make the network clearly deeper and shrink the kernels to the smallest size? VGG's answer is to use almost only $3\times3$ kernels and stack them layer upon layer.

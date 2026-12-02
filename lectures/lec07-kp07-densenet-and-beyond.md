@@ -4,6 +4,8 @@
 >
 > Level: Undergraduate (undergrad)
 
+> **自主學習單元 / Self-study unit**
+
 本講義是第7週「卷積神經網路（二）：經典架構」的最後一個知識點（KP07）。KP06 看到殘差塊用「加法」把前面層的輸出接到後面。這一節問：如果把前面**所有**層的輸出都接過來，會怎樣？這就是 DenseNet。接著簡單看 ResNet 之後的兩個架構，EfficientNet 與 ConvNeXt，最後回顧整章。
 
 This is the last knowledge point (KP07) of Week 7, "Convolutional neural networks (2): classic architectures". KP06 saw that a residual block connects the output of an earlier layer to a later one by "addition". This note asks: what if the outputs of **all** earlier layers are connected? This is DenseNet. It then takes a brief look at two architectures after ResNet, EfficientNet and ConvNeXt, and finally reviews the whole chapter.
