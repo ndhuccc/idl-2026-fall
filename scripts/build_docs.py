@@ -101,7 +101,7 @@ def load_release_dates(today_tz: str | None = None) -> tuple[dict[str, dt.date],
     return dates, tz
 
 
-def copy_content(stage: Path) -> int:
+def copy_content(stage: Path, *, study: set[str]) -> int:
     """複製文件與資源到暫存區,回傳複製的檔案數。"""
     count = 0
 
@@ -155,7 +155,6 @@ def copy_content(stage: Path) -> int:
             if js.parent != slides_stage:
                 js.unlink()
                 count -= 1
-    study = self_study_stems()
     mark_self_study_headings(stage, study)
     count += len(generated) + write_slides_index(stage, generated, study=study)
     return count
@@ -232,6 +231,20 @@ def self_study_stems() -> set[str]:
         path.read_text(encoding="utf-8"),
     )
     return {stem.removesuffix("-en").removesuffix("-with-comics") for stem in links}
+
+
+def self_study_css(study: set[str]) -> str:
+    selectors = [".md-typeset .self-study"]
+    week_seven = sorted(stem for stem, week in schedule_weeks().items() if week == 7 and stem in study)
+    if week_seven:
+        lecture_paths = ", ".join(f'[href$="{stem}/"]' for stem in week_seven)
+        selectors.append(f".md-nav--primary a.md-nav__link:is({lecture_paths})")
+        # Material 使用 ./ 連到目前講義，手機版也會顯示切換目錄的標籤。
+        selectors.append(
+            f'html:has(link[rel="canonical"]:is({lecture_paths})) '
+            ".md-nav--primary .md-nav__link--active"
+        )
+    return ",\n".join(selectors) + " { color: #7c3aed; font-weight: 600; }\n"
 
 
 def mark_self_study_headings(stage: Path, study: set[str]) -> None:
@@ -490,7 +503,8 @@ def main() -> int:
         shutil.rmtree(STAGE)
     STAGE.mkdir(parents=True)
 
-    n = copy_content(STAGE)
+    study = self_study_stems()
+    n = copy_content(STAGE, study=study)
     rewrite_links(STAGE)
     released = publish_due_solutions(STAGE, today, dates)
 
@@ -504,9 +518,7 @@ def main() -> int:
 
     css = STAGE / "stylesheets"
     css.mkdir(exist_ok=True)
-    (css / "self-study.css").write_text(
-        ".md-typeset .self-study { color: #7c3aed; font-weight: 600; }\n", encoding="utf-8"
-    )
+    (css / "self-study.css").write_text(self_study_css(study), encoding="utf-8")
 
     js = STAGE / "javascripts"
     js.mkdir(exist_ok=True)
