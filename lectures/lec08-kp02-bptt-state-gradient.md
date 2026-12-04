@@ -6,9 +6,9 @@
 
 This is the second knowledge point (KP02) of Week 8 and follows KP01. KP01 left a question: the same $\mathbf{W}$ is used once at every step, so when a prediction is wrong, how does the error travel back? This note answers the first half: it computes "the gradient of the loss with respect to the hidden state of every step".
 
-先備知識是 KP01 的三條前向公式、第2週的反向傳播與鏈鎖律，以及微積分的導數。第一次出現的詞與符號都會定義。所有數字都由 `assets/figures/src/lec08-kp02-figures.py` 算出，可以自己重算。
+先備知識是 KP01 的三條前向公式、[第 3 週 KP06 的反向傳播與鏈鎖律](lec03-kp06-backpropagation.md)，以及微積分的導數。第一次出現的詞與符號都會定義。所有數字都由 `assets/figures/src/lec08-kp02-figures.py` 算出，可以自己重算。
 
-The prerequisites are the three forward equations of KP01, backpropagation and the chain rule of Week 2, and derivatives from calculus. Every term and symbol is defined when it first appears. Every number is computed by `assets/figures/src/lec08-kp02-figures.py`, so you can recompute it yourself.
+The prerequisites are the three forward equations of KP01, [backpropagation and the chain rule from Week 3 KP06](lec03-kp06-backpropagation.md), and derivatives from calculus. Every term and symbol is defined when it first appears. Every number is computed by `assets/figures/src/lec08-kp02-figures.py`, so you can recompute it yourself.
 
 ## KP02 BPTT 把各步損失相加，隱藏狀態的梯度由兩條路匯合（BPTT adds the step losses, and the hidden-state gradient merges two paths）
 
@@ -38,9 +38,9 @@ In this note every gradient is written as a **column vector**, the same shape as
 
 ### 1. 把展開圖當成一個很深的網路（Treating the unrolled graph as one deep network）
 
-KP01 的問題是：共用的權重要怎麼知道該改多少？答案是**隨時間反向傳播**，簡稱 BPTT（backpropagation through time）。做法是先把 RNN 沿時間展開，再把展開圖當成很深的前饋網路，用第2週的反向傳播求梯度。
+KP01 的問題是：共用的權重要怎麼知道該改多少？答案是**隨時間反向傳播**，簡稱 BPTT（backpropagation through time）。做法是先把 RNN 沿時間展開，再把展開圖當成很深的前饋網路，用第 3 週 KP06 的反向傳播求梯度。
 
-KP01's question was how a shared weight learns how much to change. The answer is **backpropagation through time** (BPTT). It is direct: first unroll the RNN along time, then treat the unrolled graph as a very deep feedforward network, and get the gradients with the backpropagation of Week 2.
+KP01's question was how a shared weight learns how much to change. The answer is **backpropagation through time** (BPTT). It is direct: first unroll the RNN along time, then treat the unrolled graph as a very deep feedforward network, and get the gradients with the backpropagation of Week 3 KP06.
 
 展開圖裡，每個時間步就像一層。所以 BPTT 不是新的微分規則，只是把鏈鎖律用在「層數等於時間步數」的網路上。
 
@@ -262,14 +262,14 @@ Common error: computing $\delta_t$ starting from $t=1$. Then $\delta_2$ is not y
 
 **常見迷思**：
 
-- 「BPTT 是一種新的微分方法。」錯，它就是第2週的反向傳播，用在展開圖上。
+- 「BPTT 是一種新的微分方法。」錯，它就是第 3 週 KP06 的反向傳播，用在展開圖上。
 - 「每一步有自己的 $\mathbf{W}_t$。」錯，只有一個 $\mathbf{W}$，總梯度是各步相加。
 - 「$\delta_t$ 從 $t=1$ 往後算。」錯，它要用到 $\delta_{t+1}$，必須從 $t=T$ 往回算。
 - 「$\delta_t$ 只看自己的輸出。」錯，非最後一步還要加上未來傳回的那一路。
 
 **Common misconceptions**:
 
-- "BPTT is a new method of differentiation." Wrong: it is the backpropagation of Week 2, applied to the unrolled graph.
+- "BPTT is a new method of differentiation." Wrong: it is the backpropagation of Week 3 KP06, applied to the unrolled graph.
 - "Every step has its own $\mathbf{W}_t$." Wrong: there is only one $\mathbf{W}$, and its total gradient adds up the steps.
 - "$\delta_t$ is computed from $t=1$ onward." Wrong: it needs $\delta_{t+1}$, so it must be computed back from $t=T$.
 - "$\delta_t$ depends only on its own output." Wrong: every step except the last also adds the path coming back from the future.
