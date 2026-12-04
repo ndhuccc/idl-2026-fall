@@ -41,6 +41,8 @@
 
 ## 決策與異動紀錄
 
+- 2026-12-04 — IDL 教材勘誤：第 8 週 KP02 講義中英文的反向傳播引用改指第 3 週 KP06，第 2 週損失函數引用保留；第 14 週 KP06 講義補真後驗變異數首步為 0、取對數時單獨替換下端、最後取樣不加雜訊。此批只更新講義，相關簡報和配音未併入。
+
 - 2026-12-03 07:41（Asia/Taipei）— 依「jbd-maker 中央工廠＋配送」流程，將 1 份成品配送到本課程：slides/lec10-kp01-attention-dynamic-weighting.jbd.json。來源任務 `kp01`（確認：使用者於 2026-12-03 要求「完成後請用以上所有修改後的簡報逐一替換課程網站上面現有的簡報。」，並追問 KP01 的重製版。）；本機複製完成，尚未提交／推送時請以 `deliver_to_course.py verify` 查實際狀態。
 
 - 2026-12-03 07:05（Asia/Taipei）— 依「jbd-maker 中央工廠＋配送」流程，將 5 份成品配送到本課程：slides/lec10-kp02-seq2seq-context-bottleneck.jbd.json、slides/lec10-kp03-seq2seq-with-attention.jbd.json、slides/lec10-kp04-query-key-value.jbd.json、slides/lec10-kp05-self-attention.jbd.json、slides/lec10-kp06-attention-vision-speech.jbd.json。來源任務 `idl115-w10-publish`（確認：使用者於 2026-12-03 對話指示「完成後請用以上所有修改後的簡報逐一替換課程網站上面現有的簡報。」）；本機複製完成，尚未提交／推送時請以 `deliver_to_course.py verify` 查實際狀態。
