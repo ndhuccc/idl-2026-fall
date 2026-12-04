@@ -42,17 +42,21 @@ KP05 的 DDPM 把逆向變異數 $\sigma_t^2$ 固定成 $\beta_t$ 或 $\tilde\be
 
 KP05's DDPM fixes the backward variance $\sigma_t^2$ at $\beta_t$ or $\tilde\beta_t$. These two are the ends of a reasonable range: KP04 showed that $\tilde\beta_t\le\beta_t$, and they differ much only in the first few steps. Under the DDPM schedule, $\tilde\beta_t/\beta_t$ is $0.45$ at $t=2$, $0.85$ at $t=10$, $0.96$ at $t=50$, and almost $1$ from $t=100$ on.
 
-Nichol 與 Dhariwal（2021）讓網路自己在兩端之間挑。網路多輸出一個向量 $v$，變異數取兩者在**對數空間**的插值（來源的式 (44)）：
+Nichol 與 Dhariwal（2021）讓網路自己在兩端之間挑。網路多輸出一個向量 $v$，變異數取兩者在 **對數空間** 的插值（來源的式 (44)，以下先寫兩端都大於 0 的情況）：
 
-Nichol and Dhariwal (2021) let the network choose between the two ends itself. The network outputs an extra vector $v$, and the variance is the interpolation of the two **in log space** (the source's equation (44)):
+Nichol and Dhariwal (2021) let the network choose between the two ends itself. The network outputs an extra vector $v$, and the variance is the interpolation of the two **in log space** (the source's equation (44), shown here when both endpoints are positive):
 
 $$
 \Sigma_\theta(\mathbf{x}_t,t)=\exp\!\big(v\log\beta_t+(1-v)\log\tilde\beta_t\big).
 $$
 
-用來源互動展示的數字 `[補充]`：$\beta_t=0.2$、$\bar\alpha_{t-1}=0.6$，所以 $\tilde\beta_t\approx0.1538$。$v=0$ 得 $0.1538$，$v=1$ 得 $0.2$，$v=0.5$ 得 $0.1754$（就是兩者的幾何平均 $\sqrt{0.2\times0.1538}$）。為什麼在對數空間插值？因為指數一定是正數：就算 $v$ 跑出 $0$ 到 $1$ 之外（例如 $v=1.2$ 得 $0.2108$），變異數也不會變成負的；而且兩端都是很小的正數，比值可以差到兩倍以上（第一步甚至 $\tilde\beta_1=0$），在對數尺度上調整比較自然。
+用來源互動展示的數字 `[補充]`：$\beta_t=0.2$、$\bar\alpha_{t-1}=0.6$，所以 $\tilde\beta_t\approx0.1538$。$v=0$ 得 $0.1538$，$v=1$ 得 $0.2$，$v=0.5$ 得 $0.1754$（就是兩者的幾何平均 $\sqrt{0.2\times0.1538}$）。為什麼在對數空間插值？因為指數一定是正數：就算 $v$ 跑出 $0$ 到 $1$ 之外（例如 $v=1.2$ 得 $0.2108$），變異數也不會變成負的；而且兩端都是很小的正數，比值可以差到兩倍以上，在對數尺度上調整比較自然。
 
-With the source's interactive-demo numbers `[Added]`: $\beta_t=0.2$ and $\bar\alpha_{t-1}=0.6$, so $\tilde\beta_t\approx0.1538$. $v=0$ gives $0.1538$, $v=1$ gives $0.2$, and $v=0.5$ gives $0.1754$ (exactly the geometric mean $\sqrt{0.2\times0.1538}$). Why interpolate in log space? Because an exponential is always positive: even if $v$ strays outside $0$ to $1$ (for example $v=1.2$ gives $0.2108$), the variance never turns negative; and since both ends are small positive numbers whose ratio can exceed two (at the first step even $\tilde\beta_1=0$), adjusting on a log scale is more natural.
+With the source's interactive-demo numbers `[Added]`: $\beta_t=0.2$ and $\bar\alpha_{t-1}=0.6$, so $\tilde\beta_t\approx0.1538$. $v=0$ gives $0.1538$, $v=1$ gives $0.2$, and $v=0.5$ gives $0.1754$ (exactly the geometric mean $\sqrt{0.2\times0.1538}$). Why interpolate in log space? Because an exponential is always positive: even if $v$ strays outside $0$ to $1$ (for example $v=1.2$ gives $0.2108$), the variance never turns negative; and since both ends are small positive numbers whose ratio can exceed two, adjusting on a log scale is more natural.
+
+**首步為 0 怎麼辦？** 依 KP04 的編號，$t=1$ 的真後驗變異數 $\tilde\beta_1=0$，不能直接取對數。[原作者的程式](https://github.com/openai/improved-diffusion/blob/main/improved_diffusion/gaussian_diffusion.py)保留這個真值，只在取對數的下端把 $\log\tilde\beta_1$ 換成 $\log\tilde\beta_2$；$t\ge 2$ 時照用 $\log\tilde\beta_t$。這不代表首步的真後驗變異數變成正值。逆向取樣走到最後一跳 $x_1\to x_0$ 時，程式仍不加隨機雜訊。
+
+**What if the first-step variance is zero?** With KP04's numbering, the exact posterior variance at $t=1$ is $\tilde\beta_1=0$, so its logarithm is not finite. The reference code keeps the exact variance unchanged and uses $\log\tilde\beta_2$ in place of $\log\tilde\beta_1$ only for the lower log endpoint. For $t\ge 2$ it uses $\log\tilde\beta_t$ as usual. No random noise is added in the last reverse sampling update $x_1\to x_0$.
 
 $L_{\text{simple}}$ 只看平均，學不到變異數。所以改用**混合損失**（來源的式 (45)）：
 
@@ -66,9 +70,9 @@ $L_{\text{vlb}}$ 是 KP03 的完整 ELBO（取負號當損失），它含有變�
 
 $L_{\text{vlb}}$ is KP03's full ELBO (negated as a loss); it contains the variance and teaches $v$, while the small $\lambda$ keeps the mean taught mainly by $L_{\text{simple}}$. `[Added]` In practice the gradient of $L_{\text{vlb}}$ is passed only to $v$, not to the mean. The main benefit is not prettier samples at $1000$ steps, but a better likelihood score and less loss of quality when generating with only a few dozen steps.
 
-常見錯誤：以為學變異數就是讓網路輸出任意的變異數。網路只輸出插值係數 $v$，變異數被限制在 $\beta_t$ 與 $\tilde\beta_t$ 附近，不會亂跑。
+常見錯誤：以為學變異數就是讓網路輸出任意的變異數。網路只輸出插值係數 $v$，只要 $v$ 在 0 到 1 之間，變異數就在兩個插值端點之間；若超出，結果仍為正，但不再保證落在兩端之內。
 
-Common mistake: thinking that learning the variance means the network outputs any variance it likes. The network only outputs the interpolation coefficient $v$, so the variance stays near $\beta_t$ and $\tilde\beta_t$ and cannot wander off.
+Common mistake: thinking that learning the variance means the network outputs any variance it likes. The network only outputs the interpolation coefficient $v$, so when $v$ is between 0 and 1 the variance lies between the two interpolation endpoints; outside that range it stays positive but can move beyond the endpoints.
 
 ### 2. 重要性抽樣：讓估計不要那麼吵（Importance sampling: making the estimate less noisy）
 
