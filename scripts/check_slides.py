@@ -151,8 +151,13 @@ def check_document(data) -> list[tuple[str, str]]:
             ref = target.get("referenceViewport")
             if not (isinstance(ref, dict) and _positive(ref.get("width")) and _positive(ref.get("height"))):
                 fail(f"step {label!r} 的 scene-point 缺少 referenceViewport(16:9 請填 1280x720,4:3 請填 960x720)")
-        if not (180 <= s.get("durationMs", -1) <= 10000):
-            fail(f"step {label!r} 的 durationMs 必須在 180–10000")
+        duration_ms = s.get("durationMs")
+        if (
+            not isinstance(duration_ms, (int, float))
+            or isinstance(duration_ms, bool)
+            or not (duration_ms == 0 or 180 <= duration_ms <= 10000)
+        ):
+            fail(f"step {label!r} 的 durationMs 必須是 0 或介於 180–10000 毫秒")
         if not (0 <= s.get("holdMs", -1) <= 30000):
             fail(f"step {label!r} 的 holdMs 必須在 0–30000")
         if s.get("easing") not in EASINGS:
