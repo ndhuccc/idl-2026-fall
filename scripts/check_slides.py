@@ -128,6 +128,7 @@ def check_document(data) -> list[tuple[str, str]]:
     if len(set(orders)) != len(orders):
         warn("有重複的 step order,播放順序會難以預期")
     notes_count = 0
+    targeted_scenes: set[str] = set()
     for s in steps:
         label = s.get("id", "?")
         target = s.get("target") or {}
@@ -137,6 +138,8 @@ def check_document(data) -> list[tuple[str, str]]:
             fail(f"step {label!r} 的 target.kind 不合法:{kind!r}")
         if scene_id not in scenes:
             fail(f"step {label!r} 的 target.sceneId {scene_id!r} 不存在")
+        elif kind in STEP_KINDS:
+            targeted_scenes.add(scene_id)
         if kind == "focus-node" and nodes.get(target.get("nodeId"), {}).get("sceneId") != scene_id:
             fail(f"step {label!r} 的 focus-node 節點不在目標場景中")
         if kind == "enter-frame":
@@ -177,6 +180,7 @@ def check_document(data) -> list[tuple[str, str]]:
     # 每個 Frame 恰好由一個 step 聚焦(以該 Frame 為中心的 scene-point,或 focus-node),
     # 且這個場景不得有其他 step(例如開場的 scene-overview、「返回總覽」)。播放時會深度優先:
     # 先播 Frame 內部的頁面,播完自動退回該 Frame 的 reticle 並顯示 Finished,再接下一個 reticle。
+    # 父場景沒有 step 時,可由 step 直接進入與 Frame 雙向連結的子場景。
     for sid in scenes:
         frames = [nid for nid, n in nodes.items() if n.get("type") == "frame" and n.get("sceneId") == sid]
         if not frames:
@@ -206,6 +210,9 @@ def check_document(data) -> list[tuple[str, str]]:
                 shown[hit].append(s.get("id", "?"))
         for fid, ids in shown.items():
             if not ids:
+                child = (nodes[fid].get("frame") or {}).get("childSceneId")
+                if not scene_steps and child in targeted_scenes and scenes[child].get("parentFrameId") == fid:
+                    continue
                 fail(f"場景 {sid!r} 的 Frame {fid!r} 沒有對應的 step(reticle),播放時會被略過")
             elif len(ids) > 1:
                 fail(f"場景 {sid!r} 的 Frame {fid!r} 有 {len(ids)} 個 step 聚焦它({', '.join(map(repr, ids))});應恰好一個")
