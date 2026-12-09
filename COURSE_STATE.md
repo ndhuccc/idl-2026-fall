@@ -32,7 +32,8 @@
 ## 待辦事項
 
 - [x] HW 01 正式作業已完成:`assignments/hw01/README.md`(「Backpropagation:兩層與三層 MLP 的函數逼近與雙螺旋分類」,發佈 2026-10-19、截止 2026-11-16 23:59；2026-11-05 由 2026-11-09 23:59 延後一週),`schedule.md`/`syllabus.md` 已同步;LabTube 匯入檔 `assignments/labtube-import/assignments_hw01.json` 已建立(`check_assignments.py` 0 FAIL / 0 WARN)。HW 02、HW 03 的週次未隨之改動。
-- [ ] HW 02–03 的確切發佈與截止日,以及正式作業內容(依 `.agents/skills/assignment-design/SKILL.md`)。
+- [x] HW 02 已同步 AA 班正式公告的題目及預定時程；作業細則以 e 學苑為準，其他班級不在此次同步範圍。
+- [ ] HW 03 的確切發佈與截止日,以及正式作業內容(依 `.agents/skills/assignment-design/SKILL.md`)。
 - [ ] 期末專題確切截止日;e 學苑繳交說明
 - [ ] LabTube:在 LabTube 建課、匯入修課名單,並把「學生作業 Repo 名稱前綴」設為 `idl-2026`;向學生公告作業範本網址與 LabTube 網址
 - [ ] 之後修改 `student-template/` 時,要手動同步到 `ndhuccc/idl-2026-hw-template`(學生已建立的 Repo 不會自動更新)
@@ -40,6 +41,8 @@
 - [ ] 考試範圍(期中第 9 週、期末第 17 週)
 
 ## 決策與異動紀錄
+
+- 2026-12-09 — 依 AA 班 e 學苑公告同步 HW 02：MLP vs. CNN 手勢影像辨識，LabTube 預定 12/10 08:00 開放、12/31 23:59 截止（臺灣時間）。只更新公開課綱、週表及異動紀錄；未變更 AB、LabTube、評分或期末專題。
 
 - 2026-12-05（Asia/Taipei）— 依老師要求，投影片下載頁更新為 JianBauDau Player 1.0.11（`ndhuccc/IDL115` 的 `player-v1.0.11`，修正 1.0.10 的 Tab／Shift+Tab 換頁，同一畫面的多個步驟算一頁），同時提供免安裝版與安裝版；同步 `scripts/build_docs.py`、`slides/FORMATS.md` 與異動紀錄。公開下載已實際下載並核對 SHA-256；本機網站建置及產出的下載連結檢查通過。執行檔來源與測試紀錄見 Release 的 `build-report.json`。
 
