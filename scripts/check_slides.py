@@ -21,6 +21,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
 import re
 import sys
 from pathlib import Path
@@ -127,13 +128,22 @@ def check_document(data) -> list[tuple[str, str]]:
     orders = [s.get("order") for s in steps]
     if len(set(orders)) != len(orders):
         warn("有重複的 step order,播放順序會難以預期")
+    # 播放器以 order 排序,同值依原始位置,缺少有效數值時使用原始位置。
+    playback_order = sorted(
+        range(len(steps)),
+        key=lambda i: orders[i] if type(orders[i]) in (int, float) and -math.inf < orders[i] < math.inf else i,
+    )
     notes_count = 0
     targeted_scenes: set[str] = set()
-    for s in steps:
+    previous_scene_id = None
+    for index in playback_order:
+        s = steps[index]
         label = s.get("id", "?")
         target = s.get("target") or {}
         kind = target.get("kind")
         scene_id = target.get("sceneId")
+        same_scene_point = kind == "scene-point" and scene_id in scenes and scene_id == previous_scene_id
+        previous_scene_id = scene_id
         if kind not in STEP_KINDS:
             fail(f"step {label!r} 的 target.kind 不合法:{kind!r}")
         if scene_id not in scenes:
@@ -158,9 +168,9 @@ def check_document(data) -> list[tuple[str, str]]:
         if (
             not isinstance(duration_ms, (int, float))
             or isinstance(duration_ms, bool)
-            or not (duration_ms == 0 or 180 <= duration_ms <= 10000)
+            or not (duration_ms == 0 or 180 <= duration_ms <= 10000 or (duration_ms == 100 and same_scene_point))
         ):
-            fail(f"step {label!r} 的 durationMs 必須是 0 或介於 180–10000 毫秒")
+            fail(f"step {label!r} 的 durationMs 必須是 0 或介於 180–10000 毫秒,與前一步同場景的 scene-point 可為 100 毫秒")
         if not (0 <= s.get("holdMs", -1) <= 30000):
             fail(f"step {label!r} 的 holdMs 必須在 0–30000")
         if s.get("easing") not in EASINGS:
