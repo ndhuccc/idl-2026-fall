@@ -15,29 +15,53 @@ The labels in the first column are, in order: 發佈日 (release date), 截止�
 
 ## 課程競賽與 Kaggle 連結 Class Competition
 
-- 課程競賽 Class competition：Kaggle「IDL115 Hand Gesture Recognition 2026」（本課程專用、需用邀請連結加入），24 類手勢、$28\times28$ 灰階影像，以準確率 (accuracy) 評分，截止 2026-12-31 23:59（台北時間）
+- 課程競賽：Kaggle「IDL115 Hand Gesture Recognition 2026」（本課程專用、需用邀請連結加入），24 類手勢、$28\times28$ 灰階影像，以準確率評分，截止 2026-12-31 23:59（台北時間）。
 
-  Class competition: the Kaggle competition "IDL115 Hand Gesture Recognition 2026" (private to this course; join through the invitation link), 24 gesture classes, $28\times28$ grayscale images, scored by accuracy, closing on 2026-12-31 23:59 (Taipei time). Each person forms one team (no teaming up), with at most 5 submissions per day.
-- **⚠️ 隊名必須是學號 Your Team Name MUST be your student ID**：加入競賽後、第一次提交前，到 Team 分頁 [https://www.kaggle.com/competitions/idl115-hgr-2026/team](https://www.kaggle.com/competitions/idl115-hgr-2026/team) 把 Team Name 改成你的學號（例如 `410xxxxxx`）。**Leaderboard 上看不到學號的提交一律不予計分。** 每人一隊，不可組隊；每天最多提交 5 次。
+  Class competition: the Kaggle competition "IDL115 Hand Gesture Recognition 2026" (private to this course; join through the invitation link), 24 gesture classes, $28\times28$ grayscale images, scored by accuracy, closing on 2026-12-31 23:59 (Taipei time).
 
-  **Your Team Name MUST be your student ID.** After joining the competition and before your first submission, open the Team tab and change the Team Name to your student ID (for example `410xxxxxx`). **Submissions whose student ID cannot be seen on the leaderboard are not scored.**
-- **Kaggle 連結 Links**（可直接複製網址 copy the URLs）：
-  - 加入競賽 Join：邀請連結不公開，請見 LabTube 作業說明或課堂／e 學苑公告 (the invitation link is not published here; see the LabTube assignment page or the class announcement)
-  - 競賽首頁 Competition：[https://www.kaggle.com/competitions/idl115-hgr-2026](https://www.kaggle.com/competitions/idl115-hgr-2026)
-  - 隊名設定 Team：[https://www.kaggle.com/competitions/idl115-hgr-2026/team](https://www.kaggle.com/competitions/idl115-hgr-2026/team)
-  - 資料下載 Data：[https://www.kaggle.com/competitions/idl115-hgr-2026/data](https://www.kaggle.com/competitions/idl115-hgr-2026/data)
-  - 排行榜 Leaderboard：[https://www.kaggle.com/competitions/idl115-hgr-2026/leaderboard](https://www.kaggle.com/competitions/idl115-hgr-2026/leaderboard)
-  - 我的提交 Submissions：[https://www.kaggle.com/competitions/idl115-hgr-2026/submissions](https://www.kaggle.com/competitions/idl115-hgr-2026/submissions)
-  - 2019 年舊版競賽（僅供比較）2019 edition：[https://www.kaggle.com/competitions/hgr/leaderboard](https://www.kaggle.com/competitions/hgr/leaderboard)
+- **⚠️ 隊名必須是學號**：加入競賽後、第一次提交前，到 Team 分頁 [https://www.kaggle.com/competitions/idl115-hgr-2026/team](https://www.kaggle.com/competitions/idl115-hgr-2026/team) 把 Team Name 改成你的學號（例如 `410xxxxxx`）。**Leaderboard 上看不到學號的提交一律不予計分。** 每人一隊，不可組隊；每天最多提交 5 次。
+
+  **Your Team Name MUST be your student ID.** After joining the competition and before your first submission, open the Team tab and change the Team Name to your student ID (for example `410xxxxxx`). **Submissions whose student ID cannot be seen on the leaderboard are not scored.** Each person forms one team (no teaming up), with at most 5 submissions per day.
+
+- **Kaggle 連結**（可直接複製網址）：
+  - 加入競賽：邀請連結不公開，請見 LabTube 作業說明或課堂／e 學苑公告
+  - 競賽首頁：[https://www.kaggle.com/competitions/idl115-hgr-2026](https://www.kaggle.com/competitions/idl115-hgr-2026)
+  - 隊名設定：[https://www.kaggle.com/competitions/idl115-hgr-2026/team](https://www.kaggle.com/competitions/idl115-hgr-2026/team)
+  - 資料下載：[https://www.kaggle.com/competitions/idl115-hgr-2026/data](https://www.kaggle.com/competitions/idl115-hgr-2026/data)
+  - 排行榜：[https://www.kaggle.com/competitions/idl115-hgr-2026/leaderboard](https://www.kaggle.com/competitions/idl115-hgr-2026/leaderboard)
+  - 我的提交：[https://www.kaggle.com/competitions/idl115-hgr-2026/submissions](https://www.kaggle.com/competitions/idl115-hgr-2026/submissions)
+  - 2019 年舊版競賽（僅供比較）：[https://www.kaggle.com/competitions/hgr/leaderboard](https://www.kaggle.com/competitions/hgr/leaderboard)
+
+- **Kaggle links** (you can copy the URLs):
+  - Join: the invitation link is not published here; see the LabTube assignment page or the class announcement
+  - Competition home: [https://www.kaggle.com/competitions/idl115-hgr-2026](https://www.kaggle.com/competitions/idl115-hgr-2026)
+  - Team name setting: [https://www.kaggle.com/competitions/idl115-hgr-2026/team](https://www.kaggle.com/competitions/idl115-hgr-2026/team)
+  - Data download: [https://www.kaggle.com/competitions/idl115-hgr-2026/data](https://www.kaggle.com/competitions/idl115-hgr-2026/data)
+  - Leaderboard: [https://www.kaggle.com/competitions/idl115-hgr-2026/leaderboard](https://www.kaggle.com/competitions/idl115-hgr-2026/leaderboard)
+  - My submissions: [https://www.kaggle.com/competitions/idl115-hgr-2026/submissions](https://www.kaggle.com/competitions/idl115-hgr-2026/submissions)
+  - 2019 edition (for comparison only): [https://www.kaggle.com/competitions/hgr/leaderboard](https://www.kaggle.com/competitions/hgr/leaderboard)
 
 ## 學習目標 Learning Objectives
 
-完成後你能 After this assignment you will be able to：
+完成後你能：
 
-1. 說明「把影像攤平後餵給 MLP」與「卷積神經網路 CNN」在連接方式、參數數量與歸納偏置 (inductive bias) 上的差異。*Explain how a flattened-input MLP and a CNN differ in connectivity, parameter count and inductive bias*（對應 [CNN vs. Flatten MLP](../../lectures/lec06-kp01-cnn-vs-flatten-mlp.md) 與 [稀疏連接與參數共享](../../lectures/lec06-kp04-sparse-connectivity-parameter-sharing.md)）。
-2. 正確計算卷積層與池化層的輸出尺寸 (output size) 和參數個數。*Compute output shapes and parameter counts of conv and pooling layers*（對應 [Stride、通道、Padding 與輸出尺寸](../../lectures/lec06-kp06-stride-channels-padding-output-size.md)）。
-3. 在同一份手勢影像資料、相同的分割與訓練預算下，訓練 MLP 與 CNN 並以多項指標做公平比較 (fair comparison)。*Train both models under the same split and budget and compare them fairly*（對應 [資料分割](../../lectures/lec04-kp01-data-splits-and-cheating.md)）。
-4. 以平移測試驗證 CNN 的平移等變性 (translation equivariance)／池化不變性 (invariance)，並以證據解釋兩種模型的表現差異。*Use shift tests to explain, with evidence, why the two models behave differently*（對應 [平移等變性](../../lectures/lec06-kp05-translation-equivariance.md) 與 [池化與不變性](../../lectures/lec06-kp08-pooling-invariance-downsampling.md)）。
+After this assignment you will be able to:
+
+1. 說明「把影像攤平後餵給 MLP」與「卷積神經網路 CNN」在連接方式、參數數量與歸納偏置上的差異（對應 [CNN vs. Flatten MLP](../../lectures/lec06-kp01-cnn-vs-flatten-mlp.md) 與 [稀疏連接與參數共享](../../lectures/lec06-kp04-sparse-connectivity-parameter-sharing.md)）。
+
+   Explain how a flattened-input MLP and a CNN differ in connectivity, parameter count and inductive bias (see [CNN vs. Flatten MLP](../../lectures/lec06-kp01-cnn-vs-flatten-mlp.md) and [sparse connectivity and parameter sharing](../../lectures/lec06-kp04-sparse-connectivity-parameter-sharing.md)).
+
+2. 正確計算卷積層與池化層的輸出尺寸和參數個數（對應 [Stride、通道、Padding 與輸出尺寸](../../lectures/lec06-kp06-stride-channels-padding-output-size.md)）。
+
+   Compute output shapes and parameter counts of convolution and pooling layers correctly (see [stride, channels, padding and output size](../../lectures/lec06-kp06-stride-channels-padding-output-size.md)).
+
+3. 在同一份手勢影像資料、相同的分割與訓練預算下，訓練 MLP 與 CNN 並以多項指標做公平比較（對應 [資料分割](../../lectures/lec04-kp01-data-splits-and-cheating.md)）。
+
+   Train both models on the same gesture image data, with the same split and training budget, and compare them fairly with several metrics (see [data splits](../../lectures/lec04-kp01-data-splits-and-cheating.md)).
+
+4. 以平移測試驗證 CNN 的平移等變性／池化不變性，並以證據解釋兩種模型的表現差異（對應 [平移等變性](../../lectures/lec06-kp05-translation-equivariance.md) 與 [池化與不變性](../../lectures/lec06-kp08-pooling-invariance-downsampling.md)）。
+
+   Use shift tests to check the CNN's translation equivariance and pooling invariance, and explain with evidence why the two models behave differently (see [translation equivariance](../../lectures/lec06-kp05-translation-equivariance.md) and [pooling and invariance](../../lectures/lec06-kp08-pooling-invariance-downsampling.md)).
 
 ## 背景與先備知識 Background
 
@@ -317,7 +341,7 @@ Assignment Rubric score = sum of the three criteria (maximum 100); a criterion w
 
 ## 常見錯誤 Common Pitfalls
 
-- Kaggle 的 Team Name 沒改成學號，排行榜上認不出是誰，該次提交不予計分 (team name is not your student ID)。
+- Kaggle 的 Team Name 沒改成學號，排行榜上認不出是誰，該次提交不予計分。
 
   The Kaggle Team Name was not changed to the student ID, so the leaderboard cannot tell who you are, and that submission is not scored.
 - MLP 與 CNN 使用不同的影像尺寸、正規化或資料分割，導致比較不公平。
