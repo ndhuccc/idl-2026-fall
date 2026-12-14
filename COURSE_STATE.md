@@ -42,6 +42,8 @@
 
 ## 決策與異動紀錄
 
+- 2026-12-15 — 補上 HW 02 網站說明頁 `assignments/hw02/README.md`（內容取自 LabTube 課程 IDL115 已匯入的 hw02 `details_json`，連結改為相對路徑；表格「對應單元」＝LabTube 單元「卷積神經網路 Convolutional Neural Networks」）；`sync_nav.py` 更新側邊欄，`schedule.md` 開頭備註加入頁面連結，`CHANGELOG.md` 加一筆。未改 LabTube 資料庫、未建立 `assignments_hw02.json`；2026-12-15 公開頁不放 Kaggle 邀請連結（LabTube 說明內仍有），Rubric 面向名稱去掉英文以通過 check_assignments.py。尚未提交、推送，待老師同意。
+
 - 2026-12-09 — 依 AA 班 e 學苑公告同步 HW 02：MLP vs. CNN 手勢影像辨識，LabTube 預定 12/10 08:00 開放、12/31 23:59 截止（臺灣時間）。只更新公開課綱、週表及異動紀錄；未變更 AB、LabTube、評分或期末專題。
 
 - 2026-12-05（Asia/Taipei）— 依老師要求，投影片下載頁更新為 JianBauDau Player 1.0.11（`ndhuccc/IDL115` 的 `player-v1.0.11`，修正 1.0.10 的 Tab／Shift+Tab 換頁，同一畫面的多個步驟算一頁），同時提供免安裝版與安裝版；同步 `scripts/build_docs.py`、`slides/FORMATS.md` 與異動紀錄。公開下載已實際下載並核對 SHA-256；本機網站建置及產出的下載連結檢查通過。執行檔來源與測試紀錄見 Release 的 `build-report.json`。
