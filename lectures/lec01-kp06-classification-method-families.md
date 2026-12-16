@@ -94,7 +94,7 @@ FDA（KP05）是選投影方向的判別準則；二類共享共變異數高斯�
 
 SVM 對偶解中非零係數對應支持向量；在硬間隔且線性可分的簡化圖像裡，它們常位於間隔邊緣。軟間隔的支持向量也可能在間隔內甚至錯分，因此來源「只在乎最靠近邊界的點」需加條件。KKT 是用來描述最優性條件，不是普遍泛化保證。核技巧不用顯式算高維座標，但需要合適的核。RKHS 是核方法的函數空間脈絡，並不是此節計算 Bayes 後驗的先決知識。 / Support vectors have nonzero dual weights; soft-margin support vectors need not lie exactly on a clean boundary.
 
-距離式分類也可先比較樣本與各類中心的距離，再選最近中心；度量學習則設法學出適合任務的距離。若學到同類較近、異類較遠的表示，KNN 可能受益；triplet loss 是一種相關的訓練準則，卻不保證任意 KNN 資料都會改善。來源另列 CHAID、CART、ID3、C4.5、OC1 與 MARS 作歷史名稱：前五者可放在決策樹脈絡，MARS 是分段樣條的回歸方法，並非另一種分類樹。/ One can classify by the nearest class center, or learn a task-sensitive distance. The source lists several historical names; MARS belongs to adaptive spline regression rather than classification-tree induction. See [Friedman's original MARS paper](https://www.stat.yale.edu/~lc436/08Spring665/Mars_Friedman_91.pdf).
+距離式分類也可先比較樣本與各類中心的距離，再選最近中心；度量學習則設法學出適合任務的距離。若學到同類較近、異類較遠的表示，KNN 可能受益；triplet loss 是一種相關的訓練準則，卻不保證任意 KNN 資料都會改善。來源另列 CHAID、CART、ID3、C4.5、OC1 與 MARS 作歷史名稱：前五者可放在決策樹脈絡，MARS 是分段樣條的回歸方法，並非另一種分類樹。/ One can classify by the nearest class center, or learn a task-sensitive distance. The source lists several historical names; MARS belongs to adaptive spline regression rather than classification-tree induction. See [Friedman's original MARS paper](https://doi.org/10.1214/aos/1176347963).
 
 **常見迷思 / Misconception.** 真實類條件密度難估不代表「Bayes 算不出來」：玩具例可直接算；高維估計困難才是實務問題。沒有任何家族因名稱、稀疏性或理論最優條件而在所有資料上必然勝出。 / Estimation difficulty and a theoretical decision rule are different claims.
 
