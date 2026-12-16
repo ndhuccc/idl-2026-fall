@@ -2,6 +2,12 @@
 
 > 程度：大學生（undergrad）／Level: Undergraduate (undergrad)
 
+> **自主學習單元 / Self-study unit**
+>
+> 請先閱讀本講義，再搭配投影片複習。
+>
+> Read these notes first, then review the slides.
+
 本講義是第14週「深度生成模型（三）：擴散模型」的第七個知識點（KP07）。到 KP06 為止，擴散模型只會「隨便生成一筆像資料的東西」。實際用的系統要能聽指令：照著一張參考圖、生成指定的類別、或依照一句文字描述。這一節介紹三類做法：生成時直接改樣本的 ILVR、用分數把樣本推向條件的「引導」，以及把文字送進網路的 cross-attention。
 
 This is the seventh knowledge point (KP07) of Week 14, "Deep generative models (3): diffusion models". Up to KP06, a diffusion model can only "generate some example that looks like the data". Real systems must follow instructions: follow a reference image, generate a given class, or match a text description. This note introduces three kinds of methods: ILVR, which edits the sample directly during generation; "guidance", which uses scores to push the sample towards the condition; and cross-attention, which feeds text into the network.

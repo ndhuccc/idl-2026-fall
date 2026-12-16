@@ -2,6 +2,12 @@
 
 > 程度：大學生（undergrad）／Level: Undergraduate (undergrad)
 
+> **自主學習單元 / Self-study unit**
+>
+> 請先閱讀本講義，再搭配投影片複習。
+>
+> Read these notes first, then review the slides.
+
 本講義是第13週的第七個知識點（KP07），接在 KP06 之後。KP03 說，判別器最優時生成器在縮小 JS 散度；可是兩個分布離很遠時，JS 散度停在 $\log2$ 附近幾乎不動，生成器拿不到方向。KP06 又看到，判別器的評分方式會讓生成器只守一個峰。這一節換一把尺：先介紹 Wasserstein 距離（推土機距離）與 WGAN，再簡介 LSGAN、EBGAN、D2GAN 這幾種換掉損失的做法。
 
 This is the seventh knowledge point (KP07) of Week 13, following KP06. KP03 said that with an optimal discriminator the generator shrinks the JS divergence; but when the two distributions are far apart, the JS divergence sits near $\log2$ and barely moves, so the generator gets no direction. KP06 then saw that the way the discriminator scores can make the generator hold only one peak. This note changes the ruler: it first introduces the Wasserstein distance (the earth mover's distance) and WGAN, then briefly introduces LSGAN, EBGAN and D2GAN, which change the loss in other ways.

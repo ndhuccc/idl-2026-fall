@@ -221,23 +221,33 @@ def schedule_kp_labels() -> dict[str, str]:
     return out
 
 
-def self_study_stems() -> set[str]:
-    """讀取進度表中以 { .self-study } 標記的講義或簡報連結。"""
+def self_study_stems() -> tuple[set[str], set[str]]:
+    """讀取自主學習標記，另收集加上 .self-study-nav 的側欄項目。"""
     path = ROOT / "schedule.md"
     if not path.exists():
-        return set()
+        return set(), set()
     links = re.findall(
-        r"\]\((?:lectures/(?:en/)?|slides/)(lec[\w.-]+?)(?:\.md|\.jbd\.json)\)\{ \.self-study \}",
+        r"\]\((?:lectures/(?:en/)?|slides/)(lec[\w.-]+?)(?:\.md|\.jbd\.json)\)"
+        r"\{ \.self-study( \.self-study-nav)? \}",
         path.read_text(encoding="utf-8"),
     )
-    return {stem.removesuffix("-en").removesuffix("-with-comics") for stem in links}
+    study, nav_study = set(), set()
+    for stem, nav_marker in links:
+        stem = stem.removesuffix("-en").removesuffix("-with-comics")
+        study.add(stem)
+        if nav_marker:
+            nav_study.add(stem)
+    return study, nav_study
 
 
-def self_study_css(study: set[str]) -> str:
+def self_study_css(study: set[str], nav_study: set[str]) -> str:
     selectors = [".md-typeset .self-study"]
-    week_seven = sorted(stem for stem, week in schedule_weeks().items() if week == 7 and stem in study)
-    if week_seven:
-        lecture_paths = ", ".join(f'[href$="{stem}/"]' for stem in week_seven)
+    lecture_stems = sorted(
+        stem for stem, week in schedule_weeks().items()
+        if stem in nav_study or (week == 7 and stem in study)
+    )
+    if lecture_stems:
+        lecture_paths = ", ".join(f'[href$="{stem}/"]' for stem in lecture_stems)
         selectors.append(f".md-nav--primary a.md-nav__link:is({lecture_paths})")
         # Material 使用 ./ 連到目前講義，手機版也會顯示切換目錄的標籤。
         selectors.append(
@@ -503,7 +513,7 @@ def main() -> int:
         shutil.rmtree(STAGE)
     STAGE.mkdir(parents=True)
 
-    study = self_study_stems()
+    study, nav_study = self_study_stems()
     n = copy_content(STAGE, study=study)
     rewrite_links(STAGE)
     released = publish_due_solutions(STAGE, today, dates)
@@ -518,7 +528,7 @@ def main() -> int:
 
     css = STAGE / "stylesheets"
     css.mkdir(exist_ok=True)
-    (css / "self-study.css").write_text(self_study_css(study), encoding="utf-8")
+    (css / "self-study.css").write_text(self_study_css(study, nav_study), encoding="utf-8")
 
     js = STAGE / "javascripts"
     js.mkdir(exist_ok=True)

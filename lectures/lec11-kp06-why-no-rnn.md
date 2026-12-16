@@ -2,6 +2,12 @@
 
 > 程度：大學生（undergrad）／Level: Undergraduate (undergrad)
 
+> **自主學習單元 / Self-study unit**
+>
+> 請先閱讀本講義，再搭配投影片複習。
+>
+> Read these notes first, then review the slides.
+
 本講義是第11週的第六個知識點（KP06），接在 KP05 之後。到 KP05 為止，整個 Transformer 已經組好了，裡面完全沒有 RNN。這一節算帳：拿掉 RNN 換到了什麼（可以平行、遠處的詞一步就連上），付出了什麼（計算與記憶體隨句長的平方成長），以及只取編碼器或只取解碼器，怎麼變成後來的 BERT 與 GPT。
 
 This is the sixth knowledge point (KP06) of Week 11 and follows KP05. By KP05 the whole Transformer is assembled, with no RNN anywhere. This note does the accounting: what removing the RNN buys (parallel computation, distant words linked in one step), what it costs (computation and memory growing with the square of the sentence length), and how taking only the encoder or only the decoder led to BERT and GPT.

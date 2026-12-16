@@ -2,6 +2,12 @@
 
 > 程度：大學生（undergrad）／Level: Undergraduate (undergrad)
 
+> **自主學習單元 / Self-study unit**
+>
+> 請先閱讀本講義，再搭配投影片複習。
+>
+> Read these notes first, then review the slides.
+
 本講義是第14週「深度生成模型（三）：擴散模型」的第六個知識點（KP06）。KP05 的 DDPM 已經能生成像樣的資料，但留下幾個明顯可以改的地方：逆向一步的變異數是寫死的、線性排程讓後段很多步幾乎只剩雜訊、起點一律是標準常態、生成一個樣本要算 $1000$ 次網路。這一節依序介紹對應的改良，最後在一維例子上實際比較 DDPM 與 DDIM 用少步數生成的效果。
 
 This is the sixth knowledge point (KP06) of Week 14, "Deep generative models (3): diffusion models". KP05's DDPM can already generate decent data, but it leaves clear room for improvement: the backward-step variance is hard-coded, the linear schedule leaves many late steps as almost pure noise, the start is always a standard normal, and generating one sample takes $1000$ network evaluations. This note introduces the corresponding improvements in turn, and finally compares DDPM and DDIM generating with few steps on a one-dimensional example.

@@ -2,6 +2,12 @@
 
 > 程度：大學生（undergrad）／Level: Undergraduate (undergrad)
 
+> **自主學習單元 / Self-study unit**
+>
+> 請先閱讀本講義，再搭配投影片複習。
+>
+> Read these notes first, then review the slides.
+
 本講義是第13週的第六個知識點（KP06），接在 KP05 之後。KP05 的練習題提到：生成器可能不管輸入什麼，都畫同一種東西。這一節正面處理這個問題。它叫做模式崩塌，是 GAN 訓練最常見、也最惡名昭彰的失敗方式之一。我們先用一個小實驗看它長什麼樣子，再說明它為什麼會發生，最後介紹三種對策：小批次判別、特徵匹配、展開 GAN。
 
 This is the sixth knowledge point (KP06) of Week 13, following KP05. A KP05 practice question noted that the generator might draw the same thing whatever its input. This note tackles that problem head on. It is called mode collapse, and it is one of the most common and notorious ways GAN training fails. We first look at it in a small experiment, then explain why it happens, and finally introduce three remedies: minibatch discrimination, feature matching and the unrolled GAN.
