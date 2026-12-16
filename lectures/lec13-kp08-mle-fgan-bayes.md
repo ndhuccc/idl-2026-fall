@@ -2,6 +2,12 @@
 
 > 程度：大學生（undergrad）／Level: Undergraduate (undergrad)
 
+> **自主學習單元 / Self-study unit**
+>
+> 請先閱讀本講義，再搭配投影片複習。
+>
+> Read these notes first, then review the slides.
+
 本講義是第13週的第八個知識點（KP08），屬於**選讀**，接在 KP07 之後。這一週已經看過好幾把尺：原始 GAN 對應 JS 散度，WGAN 對應 Wasserstein 距離，LSGAN 對應 Pearson $\chi^2$ 散度，KP06 又比較了正向與反向 KL。這一節退後一步回答三個問題：GAN 和第12週 VAE 所近似的最大概似（它最大化的是對數概似的下界 ELBO）差在哪裡？這些散度有沒有一個共同的框架？把貝氏的想法放進 GAN 會怎樣？
 
 This is the eighth knowledge point (KP08) of Week 13, an **optional** unit following KP07. This week has met several rulers: the original GAN goes with the JS divergence, WGAN with the Wasserstein distance, LSGAN with the Pearson $\chi^2$ divergence, and KP06 compared the forward and reverse KL. This note steps back to answer three questions: how does a GAN differ from the maximum likelihood that Week 12's VAE approximates (via the ELBO, a lower bound on the log-likelihood)? Is there a common framework for these divergences? What happens when Bayesian ideas are put into a GAN?

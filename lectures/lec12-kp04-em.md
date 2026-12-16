@@ -2,6 +2,12 @@
 
 > 程度：大學生（undergrad），選讀／Level: Undergraduate (undergrad), optional reading
 
+> **自主學習單元 / Self-study unit**
+>
+> 請先閱讀本講義，再搭配投影片複習。
+>
+> Read these notes first, then review the slides.
+
 本講義是第12週的第四個知識點（KP04），接在 KP03 之後，屬於選讀。KP03 說 ELBO 有兩個旋鈕：近似後驗 $q$ 和模型參數 $\theta$。這一節介紹一個經典的作法：輪流轉兩個旋鈕，叫 EM 演算法。它比神經網路早很多，但想法和本週後面的 VAE 一脈相承。
 
 This is the fourth knowledge point (KP04) of Week 12, following KP03, and it is optional reading. KP03 showed that the ELBO has two knobs: the approximate posterior $q$ and the model parameters $\theta$. This note introduces a classic method that turns the two knobs in turns, the EM algorithm. It is far older than neural networks, but its idea leads directly to this week's VAE.

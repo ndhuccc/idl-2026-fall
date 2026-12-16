@@ -42,6 +42,8 @@
 
 ## 決策與異動紀錄
 
+- 2026-12-17 — 依老師指定，為第 10 週 KP06、第 11 週 KP06–KP07、第 12 週 KP02–KP04 與 KP07、第 13 週 KP05–KP08、第 14 週 KP06–KP08加上雙語自主學習提示。課程網站依進度表標記產生講義主標題、側欄與投影片下載頁的藍紫色樣式。
+
 - 2026-12-15 — 補上 HW 02 網站說明頁 `assignments/hw02/README.md`（內容取自 LabTube 課程 IDL115 已匯入的 hw02 `details_json`，連結改為相對路徑；表格「對應單元」＝LabTube 單元「卷積神經網路 Convolutional Neural Networks」）；`sync_nav.py` 更新側邊欄，`schedule.md` 開頭備註加入頁面連結，`CHANGELOG.md` 加一筆。未改 LabTube 資料庫、未建立 `assignments_hw02.json`；2026-12-15 公開頁不放 Kaggle 邀請連結（LabTube 說明內仍有），Rubric 面向名稱去掉英文以通過 check_assignments.py。尚未提交、推送，待老師同意。
 
 - 2026-12-09 — 依 AA 班 e 學苑公告同步 HW 02：MLP vs. CNN 手勢影像辨識，LabTube 預定 12/10 08:00 開放、12/31 23:59 截止（臺灣時間）。只更新公開課綱、週表及異動紀錄；未變更 AB、LabTube、評分或期末專題。

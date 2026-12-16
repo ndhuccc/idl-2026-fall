@@ -2,6 +2,12 @@
 
 > 程度：大學生（undergrad），選讀／Level: Undergraduate (undergrad), optional reading
 
+> **自主學習單元 / Self-study unit**
+>
+> 請先閱讀本講義，再搭配投影片複習。
+>
+> Read these notes first, then review the slides.
+
 本講義是第11週的第七個知識點（KP07），也是本週的最後一個，接在 KP06 之後。KP06 算出自注意力的弱點：每一對詞都要算，計算與記憶體跟句長的平方成正比。這一節是選讀程度，看三條降低 $n^2$ 的路：只算一部分詞對（稀疏注意力）、換個順序做矩陣乘法（線性注意力）、用隨機特徵近似 softmax（Performer），最後簡短帶過其他方向。
 
 This is the seventh knowledge point (KP07) of Week 11, the last of the week, following KP06. KP06 found self-attention's weakness: every pair of words is computed, so computation and memory grow with the square of the sentence length. This optional-reading note looks at three routes to lowering $n^2$: compute only some pairs (sparse attention), reorder the matrix products (linear attention), and approximate softmax with random features (the Performer), then briefly mentions other directions.

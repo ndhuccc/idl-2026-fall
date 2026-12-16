@@ -2,6 +2,12 @@
 
 > 程度：大學生（undergrad）／Level: Undergraduate (undergrad)
 
+> **自主學習單元 / Self-study unit**
+>
+> 請先閱讀本講義，再搭配投影片複習。
+>
+> Read these notes first, then review the slides.
+
 本講義是第12週的第七個、也是最後一個知識點（KP07），接在 KP06 之後。KP06 把 VAE 訓練好了。這一節談訓練好以後怎麼用它，為什麼它畫出來的影像常常偏模糊，有哪些改良的版本，以及它在今天的生成模型裡站在哪裡。
 
 This is the seventh and last knowledge point (KP07) of Week 12, following KP06. KP06 trained the VAE. This note covers how to use it once trained, why the images it draws are often blurry, which improved versions exist, and where it stands among today's generative models.

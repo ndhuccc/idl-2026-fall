@@ -2,6 +2,12 @@
 
 > 程度：大學生（undergrad）／Level: Undergraduate (undergrad)
 
+> **自主學習單元 / Self-study unit**
+>
+> 請先閱讀本講義，再搭配投影片複習。
+>
+> Read these notes first, then review the slides.
+
 本講義是第10週的最後一個知識點（KP06），接在 KP05 之後。前五個知識點都用文字當例子；可是注意力只要求查詢、鍵、值是向量，並不在乎向量從哪裡來。這一節看影像與語音怎麼變成一組可以被注意的向量，以及影像特有的兩種注意力：空間注意力與通道注意力。
 
 This is the last knowledge point (KP06) of Week 10 and follows KP05. The first five knowledge points used text as the example; yet attention only needs the queries, keys and values to be vectors and does not care where the vectors come from. This note shows how images and speech become a set of vectors that can be attended to, and two kinds of attention specific to images: spatial attention and channel attention.

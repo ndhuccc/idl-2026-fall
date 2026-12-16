@@ -2,6 +2,12 @@
 
 > 程度：大學生（undergrad）／Level: Undergraduate (undergrad)
 
+> **自主學習單元 / Self-study unit**
+>
+> 請先閱讀本講義，再搭配投影片複習。
+>
+> Read these notes first, then review the slides.
+
 本講義是第14週「深度生成模型（三）：擴散模型」的第八個知識點（KP08），屬於**選讀**。KP01 到 KP07 都用離散的步數 $t=1,\ldots,T$。這一節問：如果步數無限多、每一步無限小，擴散模型會變成什麼？答案是一組隨機微分方程，而網路猜的雜訊，其實是在估計一個叫做「分數」的量。最後把整章和前兩週的 VAE、GAN 放在一起比較。
 
 This is the eighth knowledge point (KP08) of Week 14, "Deep generative models (3): diffusion models", and it is **optional**. KP01 to KP07 all used discrete steps $t=1,\ldots,T$. This note asks: if there are infinitely many steps, each infinitely small, what does a diffusion model become? The answer is a pair of stochastic differential equations, and the noise the network guesses is really an estimate of a quantity called the "score". Finally the whole chapter is compared with the VAE and GAN of the past two weeks.

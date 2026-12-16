@@ -2,6 +2,12 @@
 
 > 程度：大學生（undergrad）／Level: Undergraduate (undergrad)
 
+> **自主學習單元 / Self-study unit**
+>
+> 請先閱讀本講義，再搭配投影片複習。
+>
+> Read these notes first, then review the slides.
+
 本講義是第13週的第五個知識點（KP05），接在 KP04 之後。KP01 到 KP04 談的是 GAN 的核心機制：兩個網路怎麼對抗、在縮小什麼距離、為什麼難訓練。這一節轉向實際做影像生成時的三個問題：能不能指定要生成哪一類？生成器要用什麼網路才畫得出影像？雜訊 $\mathbf{z}$ 所在的空間有什麼結構、怎麼在裡面平滑地走？最後簡短介紹幾個由 GAN 延伸出去的模型。
 
 This is the fifth knowledge point (KP05) of Week 13, following KP04. KP01 to KP04 covered the GAN's core mechanism: how the two networks compete, what distance they shrink, and why training is hard. This note turns to three questions that come up in real image generation: can we choose which class to generate? What network lets the generator draw images? What structure does the space of the noise $\mathbf{z}$ have, and how do we walk through it smoothly? At the end it briefly introduces several models that grew out of the GAN.

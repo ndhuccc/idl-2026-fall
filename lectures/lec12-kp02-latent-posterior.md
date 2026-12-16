@@ -2,6 +2,12 @@
 
 > 程度：大學生（undergrad）／Level: Undergraduate (undergrad)
 
+> **自主學習單元 / Self-study unit**
+>
+> 請先閱讀本講義，再搭配投影片複習。
+>
+> Read these notes first, then review the slides.
+
 本講義是第12週的第二個知識點（KP02），接在 KP01 之後。KP01 的結論是：自編碼器沒有規定編碼該落在哪裡，所以不能直接生成。這一節換成機率的眼光：把編碼看成每筆資料背後看不見的「原因」，問「看到資料以後，原因可能是什麼」，並說明這個問題為什麼通常算不出精確答案。
 
 This is the second knowledge point (KP02) of Week 12, following KP01. KP01 concluded that an autoencoder does not say where codes should lie, so it cannot generate directly. This note switches to the eyes of probability: it treats the code as the invisible "cause" behind each example, asks "having seen the data, what might the cause be", and explains why this question usually has no exact answer we can compute.

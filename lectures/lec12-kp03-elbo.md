@@ -2,6 +2,12 @@
 
 > 程度：大學生（undergrad）／Level: Undergraduate (undergrad)
 
+> **自主學習單元 / Self-study unit**
+>
+> 請先閱讀本講義，再搭配投影片複習。
+>
+> Read these notes first, then review the slides.
+
 本講義是第12週的第三個知識點（KP03），接在 KP02 之後。KP02 卡在一個地方：要讓近似後驗 $q$ 接近真正的後驗，就要最小化 $D_{\text{KL}}(q\,\Vert\,p(\mathbf{z}\mid\mathbf{x},\theta))$，可是這個量含有算不出來的後驗。這一節把它改寫，得到一個算得出來的量 ELBO，並說明「最大化 ELBO」為什麼同時做到兩件事。
 
 This is the third knowledge point (KP03) of Week 12, following KP02. KP02 got stuck at one point: to bring the approximate posterior $q$ close to the true posterior we must minimise $D_{\text{KL}}(q\,\Vert\,p(\mathbf{z}\mid\mathbf{x},\theta))$, but this quantity contains the posterior we cannot compute. This note rewrites it into a computable quantity, the ELBO, and explains why "maximising the ELBO" achieves two things at once.
