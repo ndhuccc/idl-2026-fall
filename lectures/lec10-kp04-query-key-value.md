@@ -10,6 +10,10 @@ This is the fourth knowledge point (KP04) of Week 10 and follows KP03. In KP03 e
 
 The prerequisites are the scores, softmax and weighted average of KP01, and the score functions of KP03. This note is rewritten from Chapter 9 of the course's web material CCC-LNS, which is what "the source" means below; content added by this note is marked `[Added]`. Every number is computed by `assets/figures/src/lec10-kp04-figures.py`, so you can recompute it yourself.
 
+[下載本單元投影片](../slides/lec10-kp04-query-key-value.jbd.json)
+
+[Download the slides of this unit (English)](../slides/lec10-kp04-query-key-value-en.jbd.json)
+
 ## KP04 Query、Key、Value，注意力是一種「軟性」的查表（Query, Key and Value: attention is a "soft" table lookup）
 
 ### 學習目標（Learning objectives）

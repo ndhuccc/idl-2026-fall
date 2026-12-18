@@ -16,6 +16,10 @@ This is the sixth knowledge point (KP06) of Week 11 and follows KP05. By KP05 th
 
 The prerequisites are the RNN of Week 8, this week's KP01 three families, KP03's multi-head attention and KP05's causal mask. Every term and symbol is defined when it first appears. This note is rewritten from Chapter 9 of the course's web material CCC-LNS, which is what "the source" means below; content added by this note is marked `[Added]`. Every number is computed by `assets/figures/src/lec11-kp06-figures.py`, so you can recompute it yourself.
 
+[下載本單元投影片](../slides/lec11-kp06-why-no-rnn.jbd.json)
+
+[Download the slides of this unit (English)](../slides/lec11-kp06-why-no-rnn-en.jbd.json)
+
 ## KP06 為什麼不用 RNN：平行、路徑長度與 $n^2$ 的代價，以及 BERT 與 GPT（Why no RNN: parallelism, path length and the cost of $n^2$, plus BERT and GPT）
 
 ### 學習目標（Learning objectives）

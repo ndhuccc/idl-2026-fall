@@ -10,6 +10,10 @@ This is the fifth knowledge point (KP05) of Week 10 and follows KP04. In KP04 th
 
 The prerequisites are the Query, Key, Value and scaled inner product of KP04, and the dimension rule of matrix multiplication. This note is rewritten from Chapter 9 of the course's web material CCC-LNS, which is what "the source" means below; content added by this note is marked `[Added]`. Every number is computed by `assets/figures/src/lec10-kp05-figures.py`, so you can recompute it yourself.
 
+[下載本單元投影片](../slides/lec10-kp05-self-attention.jbd.json)
+
+[Download the slides of this unit (English)](../slides/lec10-kp05-self-attention-en.jbd.json)
+
 ## KP05 自注意力，每個詞拿整句重新描述自己（Self-attention: every word redescribes itself using the whole sentence）
 
 ### 學習目標（Learning objectives）

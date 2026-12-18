@@ -10,6 +10,10 @@ This is the second knowledge point (KP02) of Week 11 and follows KP01. KP01 show
 
 The prerequisites are the encoder flow of KP01 and the high-school sine, cosine and angle-addition formulas. Every term and symbol is defined when it first appears. This note is rewritten from Chapter 9 of the course's web material CCC-LNS, which is what "the source" means below; content added by this note is marked `[Added]`. Every number is computed by `assets/figures/src/lec11-kp02-figures.py`, so you can recompute it yourself.
 
+[下載本單元投影片](../slides/lec11-kp02-positional-encoding.jbd.json)
+
+[Download the slides of this unit (English)](../slides/lec11-kp02-positional-encoding-en.jbd.json)
+
 ## KP02 正弦位置編碼，用快慢不同的波替每個位置蓋上指紋（Sinusoidal positional encoding: waves of different speeds stamp a fingerprint on every position）
 
 ### 學習目標（Learning objectives）

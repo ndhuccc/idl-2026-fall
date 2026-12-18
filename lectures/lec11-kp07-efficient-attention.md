@@ -16,6 +16,10 @@ This is the seventh knowledge point (KP07) of Week 11, the last of the week, fol
 
 The prerequisites are KP06's $4n^2d$ and $n\times n$ weight table, the softmax attention of Week 10, and high-school exponentials and matrix products. Every term and symbol is defined when it first appears. This note is rewritten from Chapter 9 of the course's web material CCC-LNS, which is what "the source" means below; content added by this note is marked `[Added]`. Every number is computed by `assets/figures/src/lec11-kp07-figures.py`, so you can recompute it yourself.
 
+[下載本單元投影片](../slides/lec11-kp07-efficient-attention.jbd.json)
+
+[Download the slides of this unit (English)](../slides/lec11-kp07-efficient-attention-en.jbd.json)
+
 ## KP07 長序列的替代方案：稀疏注意力、線性注意力與 Performer（Alternatives for long sequences: sparse attention, linear attention and the Performer）
 
 ### 學習目標（Learning objectives）

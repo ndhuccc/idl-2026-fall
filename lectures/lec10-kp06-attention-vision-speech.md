@@ -16,6 +16,10 @@ This is the last knowledge point (KP06) of Week 10 and follows KP05. The first f
 
 The prerequisites are the convolutional networks of Weeks 6 and 7 (feature maps, channels), the Seq2Seq with attention of KP03, and the sigmoid function of Week 2. This note is rewritten from Chapter 9 of the course's web material CCC-LNS, which is what "the source" means below; content added by this note is marked `[Added]`. Every number is computed by `assets/figures/src/lec10-kp06-figures.py`, so you can recompute it yourself.
 
+[下載本單元投影片](../slides/lec10-kp06-attention-vision-speech.jbd.json)
+
+[Download the slides of this unit (English)](../slides/lec10-kp06-attention-vision-speech-en.jbd.json)
+
 ## KP06 注意力不只用在文字，影像與語音也能「看重點」（Attention is not only for text: images and speech can also "focus"）
 
 ### 學習目標（Learning objectives）

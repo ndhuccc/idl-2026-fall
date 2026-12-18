@@ -10,6 +10,10 @@ This is the fifth knowledge point (KP05) of Week 11 and follows KP04. By KP04 th
 
 The prerequisites are this week's KP01 architecture figure, KP03's multi-head attention, KP04's Add & Norm, and the Seq2Seq with attention of Week 10 KP03. Every term and symbol is defined when it first appears. This note is rewritten from Chapter 9 of the course's web material CCC-LNS, which is what "the source" means below; content added by this note is marked `[Added]`. Every number is computed by `assets/figures/src/lec11-kp05-figures.py`, so you can recompute it yourself.
 
+[下載本單元投影片](../slides/lec11-kp05-decoder.jbd.json)
+
+[Download the slides of this unit (English)](../slides/lec11-kp05-decoder-en.jbd.json)
+
 ## KP05 解碼器，一邊看原文、一邊不偷看答案地寫（The decoder: writing while reading the source, without peeking at the answer）
 
 ### 學習目標（Learning objectives）

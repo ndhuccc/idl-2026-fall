@@ -10,6 +10,10 @@ This is the second knowledge point (KP02) of Week 10 and follows KP01. KP01 expl
 
 The prerequisites are the RNN and hidden state of Week 8 and the weighted average of KP01. This note is rewritten from Chapter 9 of the course's web material CCC-LNS, which is what "the source" means below; content added by this note is marked `[Added]`. Every number is computed by `assets/figures/src/lec10-kp02-figures.py`, so you can recompute it yourself.
 
+[下載本單元投影片](../slides/lec10-kp02-seq2seq-context-bottleneck.jbd.json)
+
+[Download the slides of this unit (English)](../slides/lec10-kp02-seq2seq-context-bottleneck-en.jbd.json)
+
 ## KP02 Seq2Seq 把整句壓進一個上下文向量，句子一長就裝不下（Seq2Seq squeezes a whole sentence into one context vector, which cannot hold a long sentence）
 
 ### 學習目標（Learning objectives）

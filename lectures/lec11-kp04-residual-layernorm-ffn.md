@@ -10,6 +10,10 @@ This is the fourth knowledge point (KP04) of Week 11 and follows KP03. Multi-hea
 
 The prerequisites are the vanishing gradient and chain rule of Week 3, batch normalization from Week 4, and this week's KP01 Transformer-Base settings ($d_{\text{model}}=512$, $d_{\text{ff}}=2048$, $N=6$). Every term and symbol is defined when it first appears. This note is rewritten from Chapter 9 of the course's web material CCC-LNS, which is what "the source" means below; content added by this note is marked `[Added]`. Every number is computed by `assets/figures/src/lec11-kp04-figures.py`, so you can recompute it yourself.
 
+[下載本單元投影片](../slides/lec11-kp04-residual-layernorm-ffn.jbd.json)
+
+[Download the slides of this unit (English)](../slides/lec11-kp04-residual-layernorm-ffn-en.jbd.json)
+
 ## KP04 殘差、層正規化與前饋網路，讓一層層疊得又深又穩（Residual connections, layer normalization and the feed-forward network: stacking layers deep and stable）
 
 ### 學習目標（Learning objectives）

@@ -10,6 +10,10 @@ This is the third knowledge point (KP03) of Week 11 and follows KP02. With the p
 
 The prerequisites are the matrix form of self-attention from Week 10 KP05, $\operatorname{softmax}(\mathbf{Q}\mathbf{K}^\top/\sqrt{d_k})\mathbf{V}$, and the $d_{\text{model}}=512$ of this week's KP01. Every term and symbol is defined when it first appears. This note is rewritten from Chapter 9 of the course's web material CCC-LNS, which is what "the source" means below; content added by this note is marked `[Added]`. Every number is computed by `assets/figures/src/lec11-kp03-figures.py`, so you can recompute it yourself.
 
+[下載本單元投影片](../slides/lec11-kp03-multi-head-attention.jbd.json)
+
+[Download the slides of this unit (English)](../slides/lec11-kp03-multi-head-attention-en.jbd.json)
+
 ## KP03 多頭注意力，好幾組查詢、鍵、值同時看不同的關係（Multi-head attention: several sets of queries, keys and values watch different relations at once）
 
 ### 學習目標（Learning objectives）

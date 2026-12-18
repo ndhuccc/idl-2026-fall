@@ -10,6 +10,10 @@ This is the third knowledge point (KP03) of Week 10 and follows KP02. The Seq2Se
 
 The prerequisites are the scores, softmax and weighted average of KP01, and the encoder, decoder and $\mathbf{l}_i$ of KP02. This note is rewritten from Chapter 9 of the course's web material CCC-LNS, which is what "the source" means below; content added by this note is marked `[Added]`. Every number is computed by `assets/figures/src/lec10-kp03-figures.py`, so you can recompute it yourself.
 
+[下載本單元投影片](../slides/lec10-kp03-seq2seq-with-attention.jbd.json)
+
+[Download the slides of this unit (English)](../slides/lec10-kp03-seq2seq-with-attention-en.jbd.json)
+
 ## KP03 帶注意力的 Seq2Seq，每寫一個詞就重新看一次整句（Seq2Seq with attention: look at the whole sentence again for every word you write）
 
 ### 學習目標（Learning objectives）

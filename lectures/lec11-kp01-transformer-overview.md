@@ -10,6 +10,10 @@ This is the first knowledge point (KP01) of Week 11, "Attention mechanism and Tr
 
 The prerequisites are the Seq2Seq with attention of Week 10 (KP03) and the matrix form of self-attention (KP05). Every term and symbol is defined when it first appears. This note is rewritten from Chapter 9 of the course's web material CCC-LNS, which is what "the source" means below; content added by this note is marked `[Added]`. Every number is computed by `assets/figures/src/lec11-kp01-figures.py`, so you can recompute it yourself.
 
+[下載本單元投影片](../slides/lec11-kp01-transformer-overview.jbd.json)
+
+[Download the slides of this unit (English)](../slides/lec11-kp01-transformer-overview-en.jbd.json)
+
 ## KP01 Transformer 全景，編碼器一次讀完整句，解碼器一邊參考一邊寫（The Transformer at a glance: the encoder reads the whole sentence at once, the decoder writes while consulting it）
 
 ### 學習目標（Learning objectives）

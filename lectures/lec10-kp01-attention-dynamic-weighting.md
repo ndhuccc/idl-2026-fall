@@ -10,6 +10,10 @@ This is the first knowledge point (KP01) of Week 10, "Attention mechanism and Tr
 
 The prerequisites are the softmax of Week 2, the inner product of vectors and the hidden state of Week 8. Every term and symbol is defined when it first appears. This note is rewritten from Chapter 9 of the course's web material CCC-LNS, which is what "the source" means below; content added by this note is marked `[Added]`. Every number is computed by `assets/figures/src/lec10-kp01-figures.py`, so you can recompute it yourself.
 
+[下載本單元投影片](../slides/lec10-kp01-attention-dynamic-weighting.jbd.json)
+
+[Download the slides of this unit (English)](../slides/lec10-kp01-attention-dynamic-weighting-en.jbd.json)
+
 ## KP01 注意力是動態加權，權重跟著問題改變（Attention is dynamic weighting: the weights change with the question）
 
 ### 學習目標（Learning objectives）
