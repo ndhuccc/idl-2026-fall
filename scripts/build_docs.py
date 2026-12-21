@@ -168,9 +168,9 @@ SLIDE_FORMATS = {
 }
 
 
-# JianBauDau 播放器(Windows 執行檔)的下載位置。換版時同步更新兩個連結與顯示版本。
-PLAYER_URL = "https://github.com/ndhuccc/IDL115/releases/download/player-v1.0.12/JianBauDau-Player-1.0.12.exe"
-PLAYER_SETUP_URL = "https://github.com/ndhuccc/IDL115/releases/download/player-v1.0.12/JianBauDau-Player-Setup-1.0.12.exe"
+# 只有投影片下載頁載入解析腳本，未解析時連到公開的 Player 發布清單。
+PLAYER_RELEASES_URL = "https://github.com/ndhuccc/IDL115/releases?q=player"
+PLAYER_SCRIPT = "jianbaudau-player.js"
 
 
 SLIDE_SHORT = {"jbd.json": "JianBauDau", "pptx": "PowerPoint", "pdf": "PDF", "html": "HTML"}
@@ -365,7 +365,7 @@ def write_slides_index(
     weeks: dict[str, dict[str, list[tuple[str, str]]]] = {}
     others: list[str] = []
     for p in sorted(base.iterdir()):
-        if not p.is_file() or p.name in ("README.md", "FORMATS.md"):
+        if not p.is_file() or p.name in ("README.md", "FORMATS.md", PLAYER_SCRIPT):
             continue
         m = lecture_re.match(p.name)
         if m:
@@ -395,10 +395,12 @@ def write_slides_index(
         lines += ['<span class="self-study">藍紫色標題</span>表示自主學習單元。', ""]
     if has_json:  # 有 JBD 檔可下載時,一併提供播放器
         lines += ["## JianBauDau 播放器", "",
-                  f"- [下載 JianBauDau 播放器 1.0.12(Windows 免安裝版,.exe)]({PLAYER_URL})",
-                  f"- [下載 JianBauDau 播放器 1.0.12(Windows 安裝版,.exe)]({PLAYER_SETUP_URL})",
+                  f'- <a href="{PLAYER_RELEASES_URL}" data-jbd-player="portable">下載 Windows 免安裝版</a>',
+                  f'- <a href="{PLAYER_RELEASES_URL}" data-jbd-player="setup">下載 Windows 安裝版</a>',
+                  "- 若開啟 GitHub 發布頁，請展開最新正式 Player 版本的 Assets，選擇所需檔案（安裝版檔名含 `Setup`）。",
                   "- 開啟方式:執行播放器後按 Ctrl+O 選擇 `.jbd.json` 檔,或把檔案拖進視窗。",
-                  "- 第一次執行時 Windows 可能出現安全性提示,請確認下載來源是本頁連結。", ""]
+                  "- 第一次執行時 Windows 可能出現安全性提示,請確認下載來源是本頁連結。", "",
+                  f'<script src="{PLAYER_SCRIPT}" defer></script>', ""]
     if not weeks and not others:
         lines.append("目前尚無投影片。")
     if weeks:
@@ -453,6 +455,9 @@ def write_slides_index(
     dest = stage / "slides" / "README.md"
     dest.parent.mkdir(parents=True, exist_ok=True)
     dest.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    if has_json:
+        shutil.copyfile(base / PLAYER_SCRIPT, dest.parent / PLAYER_SCRIPT)
+        return 2
     return 1
 
 

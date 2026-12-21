@@ -42,6 +42,8 @@
 
 ## 決策與異動紀錄
 
+- 2026-12-22 — 投影片下載頁在瀏覽器查詢 `ndhuccc/IDL115` 的正式 Player 發布，自動更新 Windows 免安裝版與安裝版，不需隨播放器改版重新部署。查詢失敗時，兩個入口皆指向公開 Player 發布清單；同步調整 `slides/FORMATS.md`。
+
 - 2026-12-22 — 投影片下載頁與 `slides/FORMATS.md` 同步更新 JianBauDau Player 1.0.12 的 Windows 免安裝版與安裝版下載連結，來源為 `ndhuccc/IDL115` 的 `player-v1.0.12`。
 
 - 2026-12-18 — 第 10–11 週 13 份英文版簡報上架：`slides/lec10-kp01`–`lec10-kp06`、`slides/lec11-kp01`–`lec11-kp07` 的 `-en.jbd.json`（中文版原檔已存在且逐檔 blob 相同，未變動）；`schedule.md` 第 10、11 週中文投影片連結後加上 ` · [English](slides/<stem>-en.jbd.json)`（自主學習單元兩連結皆加 `{ .self-study }`）；13 份 `lectures/lec10-*.md`、`lectures/lec11-*.md` 文首加入中英文投影片下載連結；`CHANGELOG.md` 已記錄。
