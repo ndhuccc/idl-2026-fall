@@ -111,9 +111,9 @@ Prerequisites: the MLP and backpropagation of HW01, mini-batch training, the rol
 
 ## 題目（Tasks）
 
-> **不按題目分配個別分數 (no per-task points)。** 第 1 題主要對應「推導正確性」；第 2–5 題對應「實驗與圖表」；程式、設定、執行說明、提交紀錄與 AI commit 四欄對應「重現性」。統一依下方 Rubric 評分。
+> **不按題目分配個別分數 (no per-task points)。** 第 1–5 題對應「實驗與圖表」（第 1 題的逐層形狀與參數數併入此項）；Kaggle 準確率對應「準確率」；程式、設定、執行說明、提交紀錄與 AI commit 四欄對應「重現性」。統一依下方 Rubric 評分。
 
-> **No points are assigned to individual tasks.** Task 1 mainly maps to "Correctness of analysis"; Tasks 2–5 map to "Experiments & figures"; code, configuration, run instructions, commit history and the four AI-commit fields map to "Reproducibility". Everything is graded with the Rubric below.
+> **No points are assigned to individual tasks.** Tasks 1–5 map to "Experiments & figures" (the layer-by-layer shapes and parameter counts of Task 1 are part of this criterion); the Kaggle accuracy maps to "Accuracy"; code, configuration, run instructions, commit history and the four AI-commit fields map to "Reproducibility". Everything is graded with the Rubric below.
 
 ### 第 1 題：架構設計、輸出尺寸與參數計算（`report.md` §2）（Task 1: Architecture, output shapes and parameter counts, `report.md` §2）
 
@@ -337,18 +337,39 @@ Prerequisites: the MLP and backpropagation of HW01, mini-batch training, the rol
 
 ## 評分標準（Rubric）
 
-本課程每份作業一律使用固定的三個面向與點數（40／35／25）。下表「優／可／待加強」的分數是參考點，可給 0 到該面向滿分的任何整數；作品落在兩個等級描述之間時，給介於這兩個參考點之間的整數。AI 評分與教師複核只閱讀繳交的程式碼、報告、圖表、檔案與 git 提交紀錄（commit log），不執行學生程式。重現性只看標籤 `hw02-submit` 指向的版本，以及該版本之前有改到 `hw02/` 的 commit。提交紀錄要求同 [作業總說明](../README.md) §4.3；有 AI 協助的 commit 須依 [課綱的生成式 AI 使用政策](../../syllabus.md) 記錄四欄。
+本作業的三個面向與點數為準確率 40、實驗與圖表 35、重現性 25（本作業以「準確率」取代一般作業的「推導正確性」）。下表「優／可／待加強」的分數是參考點，可給 0 到該面向滿分的任何整數；作品落在兩個等級描述之間時，給介於這兩個參考點之間的整數。AI 評分與教師複核只閱讀繳交的程式碼、報告、圖表、檔案與 git 提交紀錄（commit log），不執行學生程式。重現性只看標籤 `hw02-submit` 指向的版本，以及該版本之前有改到 `hw02/` 的 commit。提交紀錄要求同 [作業總說明](../README.md) §4.3；有 AI 協助的 commit 須依 [課綱的生成式 AI 使用政策](../../syllabus.md) 記錄四欄。
 
-Every assignment in this course uses the same three fixed criteria and points (40/35/25). The scores for Excellent / Adequate / Needs work in the table are reference points; you may give any integer from 0 to the criterion's maximum, and work between two level descriptions gets an integer between the two reference points. AI grading and teacher review read only the submitted code, report, figures, files and git commit log; student programs are not run. Reproducibility looks only at the version the `hw02-submit` tag points to and the commits before it that changed `hw02/`. The commit-history requirements are the same as §4.3 of the [assignment guide](../README.md); commits made with AI help must record the four fields according to the [syllabus's generative AI policy](../../syllabus.md).
+This assignment has three criteria and points: accuracy 40, experiments and figures 35, reproducibility 25 (this assignment uses "accuracy" in place of the usual "correctness of analysis"). The scores for Excellent / Adequate / Needs work in the table are reference points; you may give any integer from 0 to the criterion's maximum, and work between two level descriptions gets an integer between the two reference points. AI grading and teacher review read only the submitted code, report, figures, files and git commit log; student programs are not run. Reproducibility looks only at the version the `hw02-submit` tag points to and the commits before it that changed `hw02/`. The commit-history requirements are the same as §4.3 of the [assignment guide](../README.md); commits made with AI help must record the four fields according to the [syllabus's generative AI policy](../../syllabus.md).
 
 | 面向(配分) | 優 Excellent | 可 Adequate | 待加強 Needs work |
 |---|---|---|---|
-| 推導正確性(40) | **40**：§2 兩個模型逐層形狀與參數數完整且計算式正確，與程式印出的數字一致；正確說明參數共享、稀疏連接與感受野<br>40: §2 has complete and correct layer-by-layer shapes and parameter counts for both models, consistent with the numbers printed by the code; parameter sharing, sparse connectivity and receptive field are explained correctly | **28**：主要計算正確，但缺一個模型的逐層表、計算式、與程式的核對或概念說明<br>28: main calculations are correct, but one model's layer table, a formula, the check against the program, or a concept explanation is missing | **10**：輸出尺寸或參數數有多處關鍵錯誤，或只貼程式輸出而無計算過程<br>10: several key errors in output sizes or parameter counts, or only program output pasted with no calculation |
 | 實驗與圖表(35) | **35**：兩個模型在相同分割與預算下完成多種子訓練，五張指定圖、參數對照 MLP、平移測試、Kaggle 結果（或說明）與錯誤分析齊全，標示清楚且討論引用具體數據<br>35: both models trained over multiple seeds under the same split and budget; the five required figures, the parameter-matched MLP, the shift test, the Kaggle result (or an explanation) and error analysis are all present, clearly labeled, and the discussion cites concrete data | **25**：主要訓練結果、表格和圖存在，但少一項輔助比較（如參數對照、平移測試或多種子）、必要標示，或部分解釋未連結數據<br>25: main training results, tables and figures exist, but one supporting comparison (parameter-matched MLP, shift test or multiple seeds) or a required label is missing, or some explanations are not tied to data | **10**：主要實驗或重要圖表顯著缺漏、比較條件不公平，或解釋與數據明顯矛盾<br>10: main experiments or important figures are largely missing, the comparison is unfair, or explanations clearly contradict the data |
 
-表中的面向名稱依序為：推導正確性 (correctness of analysis，40 分)、實驗與圖表 (experiments and figures，35 分)；第三個面向「重現性」(reproducibility，25 分) 見下方。
+表中的面向為實驗與圖表 (experiments and figures，35 分)，評分時一併檢視第 1 題的逐層形狀與參數數是否完整且與程式一致、參數共享、稀疏連接與感受野的說明是否正確；「準確率」(accuracy，40 分) 與「重現性」(reproducibility，25 分) 見下方。
 
-The criteria in the table are, in order: 推導正確性 (correctness of analysis, 40 points) and 實驗與圖表 (experiments and figures, 35 points); the third criterion, 重現性 (reproducibility, 25 points), is described below.
+The criterion in the table is 實驗與圖表 (experiments and figures, 35 points); it also covers whether Task 1's layer-by-layer shapes and parameter counts are complete and consistent with the program, and whether parameter sharing, sparse connectivity and the receptive field are explained correctly. The criteria 準確率 (accuracy, 40 points) and 重現性 (reproducibility, 25 points) are described below.
+
+### 準確率（40，分級計分）（Accuracy: 40 points, banded scoring）
+
+依你在 Kaggle 排行榜上的準確率（百分制）分五級給分：
+
+Your score is determined by your accuracy (in percent) on the Kaggle leaderboard, in five bands:
+
+| 準確率 Accuracy | 得分 Points |
+|---|---|
+| (90, 100] | **40** |
+| (80, 90] | **32** |
+| (70, 80] | **24** |
+| (60, 70] | **16** |
+| [0, 60] | **8** |
+
+- 截止前以 Public score 暫評；Private score 公布後，以 Private score 為準重新核算。
+
+    Before the deadline the Public score is used for provisional grading; once the Private score is published, the score is recalculated with the Private score.
+
+- 隊名須為學號，並在報告與 LabTube 附上提交截圖（要看得到隊名與 score）；完全沒有提交 Kaggle 結果，此面向為 0。
+
+    The team name must be your student ID, and the submission screenshot (team name and score visible) must be attached in the report and on LabTube; with no Kaggle submission at all, this criterion scores 0.
 
 ### 重現性（25，比例計分）（Reproducibility: 25 points, proportional scoring）
 
