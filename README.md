@@ -4,6 +4,8 @@
 
 課程網站:<https://ndhuccc.github.io/idl-2026-fall/>
 
+**期末公告（AA／AB，12/26）**：[12/31 期末考範圍與規定](exams/README.md)；[HW03 期末專題繳交說明](projects/README.md)（2027-01-03 23:59 截止，台灣時間）。
+
 > 🤖 **老師使用 AI Agent 經營本課程?** 請先看 `START_HERE.md`,並把 `AGENTS.md` 交給您的 AI。
 
 ## 課程簡介

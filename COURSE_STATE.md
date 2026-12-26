@@ -33,14 +33,17 @@
 
 - [x] HW 01 正式作業已完成:`assignments/hw01/README.md`(「Backpropagation:兩層與三層 MLP 的函數逼近與雙螺旋分類」,發佈 2026-10-19、截止 2026-11-16 23:59；2026-11-05 由 2026-11-09 23:59 延後一週),`schedule.md`/`syllabus.md` 已同步;LabTube 匯入檔 `assignments/labtube-import/assignments_hw01.json` 已建立(`check_assignments.py` 0 FAIL / 0 WARN)。HW 02、HW 03 的週次未隨之改動。
 - [x] HW 02 已同步 AA 班正式公告的題目及預定時程；作業細則以 e 學苑為準，其他班級不在此次同步範圍。
-- [ ] HW 03 的確切發佈與截止日,以及正式作業內容(依 `.agents/skills/assignment-design/SKILL.md`)。
-- [ ] 期末專題確切截止日;e 學苑繳交說明
+- [x] HW03 確切截止日與專題繳交說明已由 AA、AB 班正式公告（2027-01-03 23:59），網站來源文件同步；LabTube 實際開放／匯入另查。
+- [x] 期末專題截止日與 LabTube 繳交規定依 AA、AB 班 12/25–26 e 學苑公告。專題 Repo 可見度及是否獨立未明訂。
 - [ ] LabTube:在 LabTube 建課、匯入修課名單,並把「學生作業 Repo 名稱前綴」設為 `idl-2026`;向學生公告作業範本網址與 LabTube 網址
 - [ ] 之後修改 `student-template/` 時,要手動同步到 `ndhuccc/idl-2026-hw-template`(學生已建立的 Repo 不會自動更新)
 - [ ] 每週講義與投影片(第 1–3 週已完成:第 1 週 lec01 KP01–KP10、第 2 週 lec02 KP01–KP10、第 3 週 lec03 KP01–KP16;第 4 週 lec04 KP01–KP12(2026-10-21 由 18 個縮減);第 6 週 lec06 已完成 KP01、KP03、KP04(講義與中英文簡報),KP02(老師延後)、KP05–KP10 與全章地圖待補;其餘週次待補)
-- [ ] 考試範圍(期中第 9 週、期末第 17 週)
+- [ ] 期中考範圍（第 9 週）
+- [x] 期末第 17 週正式考試範圍已公告並同步至 `exams/scope-final.md`；考試時間、教室仍以班級通知為準。
 
 ## 決策與異動紀錄
+
+- 2026-12-26 13:48（Asia/Taipei）— 教師明確同意同步 IDL 與 PR 網站；本 Repo 僅同步 IDL AA、AB 12/25–26 e 學苑公告。12/31 期末考：CNN、RNN、Attention Mechanism、Transformers，期中後至 12/24 授課內容為主，排除自主學習，講義為主、投影片輔助，一張 A4 小抄、無需計算機；不做現場發表。HW03 專題：各組有 UI 的深度學習展示系統，2027-01-03 23:59 截止，影片 10 分鐘內，PDF、GitHub、展示影片等交 LabTube，可使用外部資料與預訓練工具。更新 `README.md`、`schedule.md`、`syllabus.md`、`projects/README.md`、`exams/README.md`、`exams/scope-final.md`、`assignments/README.md`、`assignments/ai-agent-prompt.md`、`CHANGELOG.md`。保留原配分、HW02、個人作業 Private；HW03 Repo 可見度、獨立性與考場時間/地點未新增規則，LabTube 實際設定未動。來源：AA 46577/46583/46585，AB 46576/46584/46586（見專題與考試頁）。網站部署另以 Actions 及實際頁面確認。
 
 - 2026-12-22 — 投影片下載頁在瀏覽器查詢 `ndhuccc/IDL115` 的正式 Player 發布，自動更新 Windows 免安裝版與安裝版，不需隨播放器改版重新部署。查詢失敗時，兩個入口皆指向公開 Player 發布清單；同步調整 `slides/FORMATS.md`。
 
