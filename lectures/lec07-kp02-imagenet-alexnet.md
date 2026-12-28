@@ -48,9 +48,9 @@ Indices start at $0$, the formulas have no bias and the numbers of weights do no
 
 **ImageNet** is a very large image database: about $15$ million labelled high-resolution images in about $22{,}000$ object categories. The images were collected from the web and labelled one by one by people through Amazon Mechanical Turk.
 
-**ILSVRC**（ImageNet 大規模視覺辨識挑戰）自 $2010$ 年起每年舉辦，是影像分類與物件偵測的指標基準。它用的是 ImageNet 的精選子集：約 $120$ 萬張影像、$1000$ 類，每類約 $1000$ 張，影像是 RGB，解析度 $224\times224$（來源的說法；原圖大小不一，這應是縮放、裁切後送進網路的大小 `[補充]`）。算一下：$1000$ 類乘上每類約 $1000$ 張，是 $10^{6}$ 的量級，與 $120$ 萬相符。
+**ILSVRC**（ImageNet 大規模視覺辨識挑戰）於 2010 至 2017 年間每年舉辦，曾是影像分類與物件偵測的重要基準。它使用的是 ImageNet 的精選子集：約 $120$ 萬張影像、$1000$ 類，每類約 $1000$ 張，影像是 RGB，解析度 $224\times224$（來源的說法；原圖大小不一，這應是縮放、裁切後送進網路的大小 `[補充]`）。算一下：$1000$ 類乘上每類約 $1000$ 張，是 $10^{6}$ 的量級，與 $120$ 萬相符。
 
-**ILSVRC** (the ImageNet Large Scale Visual Recognition Challenge) has been held every year since $2010$ and is the benchmark for image classification and object detection. It uses a chosen subset of ImageNet: about $1.2$ million images in $1000$ categories, about $1000$ per category, in RGB at a resolution of $224\times224$ (the source's wording; the original images differ in size and this should be the size after resizing and cropping that enters the network `[Added]`). A quick check: $1000$ categories times about $1000$ images each is of the order $10^{6}$, consistent with $1.2$ million.
+**ILSVRC** (the ImageNet Large Scale Visual Recognition Challenge) ran annually from 2010 through 2017 and was an influential benchmark for image classification and object detection. It used a chosen subset of ImageNet: about $1.2$ million images in $1000$ categories, about $1000$ per category, in RGB at a resolution of $224\times224$ (the source's wording; the original images differ in size and this should be the size after resizing and cropping that enters the network `[Added]`). A quick check: $1000$ categories times about $1000$ images each is of the order $10^{6}$, consistent with $1.2$ million.
 
 競賽的成績用**錯誤率**表示，有兩種。**top-1 錯誤率**：模型給分數最高的那一類，不是真實類別的比例。**top-5 錯誤率**：分數最高的前五類裡，**沒有**真實類別的比例。top-5 比較寬鬆，因為一張圖裡常有好幾種東西，猜五次只要有一次猜中就算對 `[補充]`。例如測 $1000$ 張圖，top-5 錯誤率 $17.0\%$ 就是有 $170$ 張圖的真實類別沒有出現在前五名 `[補充]`。
 

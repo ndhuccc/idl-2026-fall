@@ -38,7 +38,7 @@ After reading, you can say what over-parameterization means and use least square
 
 **Over-parameterized** means more parameters than data: $p>n$. The simplest example is least squares for a linear model. The loss is $L(w)=\tfrac12\|Xw-y\|^2$ with $X$ an $n\times p$ matrix, $p>n$ and $\operatorname{rank}X=n$. The equation $Xw=y$ has $p$ unknowns and only $n$ constraints, so the solutions form a plane of dimension $p-n$ on which the training loss is 0 everywhere.
 
-用一組小數字看看：$n=3$、$p=10$，資料矩陣 $X$ 取標準常態亂數（種子 3），真正的權重是 $w_{\text{true}}=(2,0,\dots,0)$，$y=Xw_{\text{true}}$，所以 $X$ 的列張成的空間裡，零損失的解有 $p-n=7$ 個自由度。GD 的更新是 $w\leftarrow w-\eta X^{\!\top}(Xw-y)$；注意每一步的改變量 $-\eta X^{\!\top}(Xw-y)$ 都落在 $X$ 的列空間裡，所以 $w$ 在零空間方向上的分量永遠不會被更新。把它寫成式子：若 GD 收斂，結果是
+用一組小數字看看：$n=3$、$p=10$，資料矩陣 $X$ 取標準常態亂數（種子 3），真正的權重是 $w_{\text{true}}=(2,0,\dots,0)$，$y=Xw_{\text{true}}$。因此，當 $X$ 的秩為 $3$ 時，零損失解有 $p-n=7$ 個自由度；這些自由度來自 $X$ 的零空間，而不是列空間。GD 的更新是 $w\leftarrow w-\eta X^{\!\top}(Xw-y)$；注意每一步的改變量 $-\eta X^{\!\top}(Xw-y)$ 都落在 $X$ 的列空間裡，所以 $w$ 在零空間方向上的分量永遠不會被更新。把它寫成式子：若 GD 收斂，結果是
 
 $$
 w_{\infty}=w_0+X^{+}\,(y-Xw_0),

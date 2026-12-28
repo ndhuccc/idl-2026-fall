@@ -4,6 +4,8 @@
 
 ## 2026 秋季
 
+- 2026-12-28 — [更正] 修正[第 3 週 KP15](lectures/lec03-kp15-overparameterized-convergence.md) §1 中文數值例中的零損失解自由度：自由方向來自零空間而非列空間；修正[第 7 週 KP02](lectures/lec07-kp02-imagenet-alexnet.md) §1 中英文，說明原 ILSVRC 年度競賽於 2010–2017 年舉辦。原梯度下降推導、考試範圍及評分規則不變。
+
 - 2026-12-26 — [公告] 依 AA、AB 班 e 學苑 12/25–26 正式通知，同步 [12/31 期末考範圍與規定](exams/README.md) 及 [HW03 期末專題](projects/README.md)（2027-01-03 23:59 截止，影片 10 分鐘內，LabTube 繳交）。更正週表、課綱、一般作業與 AI 助理指引中的舊專題資訊；配分、HW02 與 LabTube 設定未改，未新增 Repo 可見度或考試場地規定。
 
 - 2026-12-22 — [更新] 投影片下載頁會自動連到最新版 JianBauDau 播放器的 Windows 免安裝版及安裝版，並提供手動下載入口。
